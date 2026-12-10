@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="49479b27-0f83-4443-b40c-e3aeb1c7fbf1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEL Marketing Internship</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#fff; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  .fadeup { animation:fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes metaUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+  .meta-up { display:block; animation:metaUp 1.2s cubic-bezier(.16,.8,.24,1) both; }
+  @media (prefers-reduced-motion: reduce) { .fadeup { animation:none; } }
+  a { color:#111; text-decoration:none; }
+  a:hover { color:#555; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .sec { padding:96px 48px; border-top:1px solid #eee; scroll-margin-top:80px; }
+  .sec.dark { background:#111; color:#fff; border-top:none; }
+  .sec.tint { background:#f7f7f5; }
+  .eb { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#666; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .eb .n { color:#5A6B3E; font-weight:700; }
+  .dark .eb { color:#bbb; } .dark .eb .n { color:#9BAA7C; }
+  .h1 { font-size:72px; line-height:1.0; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .h2 { font-size:36px; line-height:1.12; font-weight:800; letter-spacing:-0.01em; max-width:22ch; margin:0 0 20px; }
+  .h3 { font-size:22px; font-weight:800; margin:72px 0 8px; }
+  .h3sub { font-size:15px; color:#666; margin:0 0 28px; max-width:62ch; line-height:1.5; }
+  .dark .h3sub { color:#aaa; }
+  .lead { font-size:19px; color:#444; line-height:1.55; max-width:62ch; margin:0; }
+  .dark .lead { color:#ccc; }
+  .body { font-size:16px; color:#444; line-height:1.6; margin:0; }
+  .dark .body { color:#ccc; }
+  .lbl { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; }
+  .dark .lbl { color:#aaa; }
+  .g2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+  .g3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .g4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+  .g5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; background:#333; }
+  .split { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:start; }
+  .card { border:1px solid #eee; border-radius:10px; padding:24px; background:#fff; }
+  .shot { border:1px solid #eee; border-radius:10px; overflow:hidden; background:#fff; }
+  .shot-h { padding:10px 16px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+  .shot-b { padding:24px; background:#f7f7f5; display:flex; justify-content:center; }
+  .cap { padding-top:14px; }
+  .cap b { display:block; font-size:15px; margin-bottom:4px; }
+  .cap span { font-size:13.5px; color:#666; line-height:1.45; }
+  .row { padding:16px 0; border-bottom:1px solid #eee; }
+  .row:last-child { border-bottom:none; }
+  .row b { display:block; font-size:15px; margin-bottom:4px; }
+  .row span { font-size:14px; color:#666; line-height:1.5; }
+  .pill { display:inline-block; border:1px solid #ddd; padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; color:#333; background:#fff; }
+  .dark .pill { border-color:#444; color:#ccc; background:transparent; }
+  .stat { padding:28px 0 0; border-top:2px solid #111; }
+  .stat .v { font-size:44px; font-weight:800; letter-spacing:-0.02em; line-height:1; }
+  .stat .t { font-size:14px; color:#555; margin-top:10px; line-height:1.45; max-width:24ch; }
+  .chapters { display:flex; gap:8px; flex-wrap:wrap; }
+  .chapters a { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#444; border:1px solid #e3e3e3; padding:7px 12px; border-radius:999px; transition:background 0.2s ease,color 0.2s ease; }
+  .chapters a:hover { background:#111; color:#fff; border-color:#111; }
+  .quote { font-size:15px; font-style:italic; color:#333; line-height:1.45; }
+  .scrollx { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .node { border:1px solid #ddd; background:#fff; color:#111; border-radius:8px; padding:12px 14px; font-size:13.5px; font-weight:700; white-space:nowrap; }
+  .node small { display:block; font-weight:400; color:#666; font-size:12px; margin-top:3px; }
+  .node.key { background:#111; color:#fff; border-color:#111; }
+  .node.key small { color:#bbb; }
+  .arrow { color:#999; font-size:18px; padding:0 6px; flex-shrink:0; }
+  .flow { display:flex; align-items:center; gap:4px; min-width:max-content; padding-bottom:6px; }
+  .tbl { width:100%; border-collapse:collapse; font-size:14.5px; min-width:640px; }
+  .tbl th { text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; font-weight:400; padding:12px 12px 12px 0; border-bottom:1px solid #ddd; }
+  .tbl td { padding:16px 12px 16px 0; border-bottom:1px solid #eee; vertical-align:top; }
+  .tbl td.c { text-align:center; }
+  .tbl th.c { text-align:center; }
+  .tbl .hl { background:#eef1e6; }
+  .yes { color:#3F5A22; font-weight:800; }
+  .no { color:#8a8a8a; }
+  .part { color:#8a6d1f; font-weight:700; }
+  /* Almari's own product UI, shown as an artifact */
+  /* Device frame — one radius system for every mobile screen on the page.
+     Outer radius 34px = inner screen radius 27px + 7px bezel, so the screen edge stays concentric with the frame. */
+  .device { display:inline-block; vertical-align:top; box-sizing:border-box; padding:7px; background:#161616; border-radius:34px; line-height:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06), 0 1px 2px rgba(17,17,17,0.08), 0 12px 32px rgba(17,17,17,0.10); }
+  .device > .screen { display:block; width:100%; height:auto; border-radius:27px; overflow:hidden; background:#fff; }
+  .device > img.screen { -webkit-user-drag:none; }
+  .ph { width:100%; min-height:440px; background:#F7F4EC; border-radius:27px; overflow:hidden; padding:26px 18px 22px; box-sizing:border-box; font-family:'Inter',Helvetica,Arial,sans-serif; color:#2B2A25; line-height:normal; }
+  .serif { font-family:'Fraunces',Georgia,serif; }
+  .ph .t { font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; font-size:21px; line-height:1.15; }
+  .ph .d { font-size:11px; color:#5f5b50; margin:8px 0 14px; line-height:1.45; }
+  .ph .k { font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:#5f5b50; font-weight:700; margin-bottom:8px; }
+  .ph .in { background:#ECE8DD; border-radius:10px; padding:11px 12px; font-family:'Fraunces',Georgia,serif; font-style:italic; font-size:12px; color:#7a7568; }
+  .ph .btn { margin-top:16px; background:#6B7A4F; color:#fff; border-radius:12px; padding:12px; text-align:center; font-size:11.5px; font-weight:700; }
+  .ph .btn.off { background:#C3C7B2; }
+  .ph .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .ph .chip { background:#fff; border:1px solid #e4dfd2; border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:600; }
+  .ph .chip.on { background:#6B7A4F; border-color:#6B7A4F; color:#fff; }
+  .ph .skip { text-align:center; font-size:10.5px; font-style:italic; color:#5f5b50; margin-top:12px; font-family:'Fraunces',Georgia,serif; }
+  .ds { background:#EFE9DB; border-radius:14px; padding:22px; font-family:'Inter',Helvetica,Arial,sans-serif; color:#2B2A25; }
+  .ds .k { font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#4A5A36; font-weight:700; margin-bottom:14px; }
+  .sw { border-radius:10px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,0.06); }
+  .sw div:first-child { height:56px; }
+  .sw div:last-child { padding:8px 10px; font-size:11px; line-height:1.35; }
+  .tag { display:inline-block; border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; color:#fff; }
+  .av { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12px; }
+  .rv { transition:opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
+  .rv.pending:not(.in) { opacity:0; transform:translateY(24px); }
+  .rv.rise { transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .rv.rise.pending:not(.in) { transform:translateY(44px); }
+  .g3 > .rv:nth-child(3n+2) { transition-delay:0.08s; }
+  .g3 > .rv:nth-child(3n+3) { transition-delay:0.16s; }
+  @media (max-width: 900px) {
+    .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .g3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 720px) {
+    .sec { padding:64px 20px; }
+    .h1 { font-size:48px; }
+    .h2 { font-size:28px; }
+    .h3 { margin-top:56px; }
+    .g2, .g3, .split { grid-template-columns:1fr; gap:24px; }
+    .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .g5 { grid-template-columns:1fr; }
+    .nav { padding:18px 20px !important; }
+    .navlinks { gap:16px !important; font-size:12px !important; }
+    .stat .v { font-size:34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rv.pending:not(.in) { opacity:1; transform:none; } .rv { transition:none !important; } }
+  /* Same scroll-linked fade-up as the TNS IRL case study. Browsers without it fall back to the reveal script. */
+  @keyframes tdsUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+</style>
+<script src="./image-slot.js"></script>
+<style>
+  /* WealthPath page accents: indigo + yellow from the product, on the shared portfolio system */
+  .wp .eb .n { color:#3A2BFF; }
+  .wp .dark .eb .n { color:#F5D547; }
+  .wp .tbl .hl { background:#E9E7FF; }
+  .wp .stat { border-top-color:#111; }
+  .browser { border-radius:14px; overflow:hidden; background:#fff; border:1px solid #e4e4e4; box-shadow:0 1px 2px rgba(17,17,17,0.06), 0 18px 40px rgba(17,17,17,0.10); }
+  .dark .browser { border-color:#2a2a2a; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+  .browser-bar { display:flex; align-items:center; gap:6px; padding:10px 14px; background:#F5F5F1; border-bottom:1px solid #e8e8e4; }
+  .browser-bar i { width:9px; height:9px; border-radius:50%; background:#d9d9d4; display:inline-block; }
+  .browser-bar span { margin-left:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:#6f6f6f; }
+  .browser img { display:block; width:100%; height:auto; }
+  .tag-a { display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#5b4b00; background:#FFF5BD; border:1px solid #f0de7a; padding:3px 8px; border-radius:999px; vertical-align:middle; }
+  .dark .tag-a { color:#111; }
+  .feat { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:start; margin-top:72px; }
+  .feat.flip { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+  .feat.flip > .feat-media { order:2; }
+  .feat-k { display:grid; grid-template-columns:118px minmax(0,1fr); gap:6px 16px; margin-top:18px; }
+  .feat-k dt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; padding-top:3px; }
+  .feat-k dd { margin:0 0 10px; font-size:14.5px; color:#333; line-height:1.55; }
+  .cap2 { font-size:13px; color:#666; margin-top:12px; line-height:1.45; }
+  .dark .cap2 { color:#aaa; }
+  .bar { height:8px; border-radius:99px; background:#e6e6e2; overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:99px; }
+  .wf { border:1.5px dashed #b9b9b9; border-radius:14px; padding:20px; background:#fff; }
+  .wf .g { background:#dcdcdc; border-radius:6px; height:14px; margin-bottom:8px; }
+  .wf .l { font-size:12.5px; color:#6f6f6f; margin:10px 0 8px; }
+  .sw { border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.08); background:#fff; }
+  .sw > div:first-child { height:58px; }
+  .sw > div:last-child { padding:8px 10px; font-size:11.5px; line-height:1.4; }
+  .stepnum { width:28px; height:28px; border-radius:50%; background:#F5D547; color:#111; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
+  .walk { display:grid; grid-template-columns:40px minmax(0,1fr); gap:0 16px; }
+  .walk .rail { display:flex; flex-direction:column; align-items:center; }
+  .walk .rail::after { content:""; flex:1; width:2px; background:#e3e3e3; margin-top:6px; }
+  .walk:last-child .rail::after { display:none; }
+  .walk .body2 { padding-bottom:28px; }
+  @media (max-width: 860px) {
+    .feat, .feat.flip { grid-template-columns:1fr; gap:24px; margin-top:56px; }
+    .feat.flip > .feat-media { order:0; }
+    .feat-k { grid-template-columns:1fr; }
+  }
+</style>
+<style>
+  .mm { background:#fff; }
+  .mm-legend { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13px; color:#333; margin-bottom:18px; }
+  .mm-legend > span { display:inline-flex; align-items:center; gap:8px; }
+  .mm-key { width:14px; height:14px; display:inline-flex; align-items:center; justify-content:center; }
+  .mm-key i, .mm-mk i { display:block; width:12px; height:12px; box-shadow:0 0 0 2px #fff; }
+  .mm-key.c i, .mm-mk.c i { border-radius:50%; background:#3A2BFF; }
+  .mm-key.s i, .mm-mk.s i { border-radius:3px; background:#B8860B; }
+  .mm-key.bar { width:22px; height:8px; border-radius:4px; background:#0E8A62; }
+  .mm-grid { min-width:720px; }
+  .mm-row { display:grid; grid-template-columns:230px minmax(0,1fr); align-items:center; border-top:1px solid #efefec; }
+  .mm-row.mm-head, .mm-row.mm-foot { border-top:none; }
+  .mm-lab { padding:14px 16px 14px 0; display:flex; flex-direction:column; gap:3px; }
+  .mm-lab b { font-size:14.5px; color:#111; }
+  .mm-lab span { font-size:12.5px; color:#6f6f6f; line-height:1.4; }
+  .mm-ax { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px !important; letter-spacing:0.06em; text-transform:uppercase; }
+  .mm-track { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; justify-items:center; min-height:56px; }
+  .mm-head .mm-track span { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; text-align:center; padding:0 6px; }
+  .mm-g { grid-row:1; height:100%; width:1px; background:#efefec; }
+  .mm-g:nth-child(1){grid-column:1;} .mm-g:nth-child(2){grid-column:2;} .mm-g:nth-child(3){grid-column:3;} .mm-g:nth-child(4){grid-column:4;}
+  .mm-mk { grid-row:1; position:relative; z-index:2; width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:default; border-radius:50%; outline:none; }
+  .mm-mk i { width:14px; height:14px; transition:transform .15s ease; }
+  .mm-mk:hover i, .mm-mk:focus-visible i { transform:scale(1.25); }
+  .mm-mk:focus-visible { box-shadow:0 0 0 2px #3A2BFF; }
+  .mm-link { grid-row:1; z-index:1; height:2px; background:#3A2BFF; opacity:0.35; width:calc(100% - (100% / 3) + 0px); justify-self:center; margin-left:0; }
+  .mm-bar { grid-row:1; z-index:2; position:relative; width:calc(100% - 24px); height:22px; border-radius:11px; background:#0E8A62; display:flex; align-items:center; padding:0 12px; outline:none; cursor:default; }
+  .mm-bar:focus-visible { box-shadow:0 0 0 2px #fff, 0 0 0 4px #0E8A62; }
+  .mm-bar-l { font-size:12px; font-weight:700; color:#fff; letter-spacing:0.02em; }
+  .mm-tip { position:absolute; bottom:calc(100% + 8px); left:50%; transform:translate(-50%,4px); width:230px; background:#111; color:#ddd; font-size:12.5px; line-height:1.45; padding:10px 12px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease; z-index:5; text-align:left; font-weight:400; }
+  .mm-tip b { display:block; color:#fff; font-size:12.5px; margin-bottom:3px; }
+  .mm-mk:hover .mm-tip, .mm-mk:focus .mm-tip, .mm-bar:hover .mm-tip, .mm-bar:focus .mm-tip { opacity:1; transform:translate(-50%,0); }
+  .mm-foot .mm-arrow { display:flex; justify-content:space-between; font-size:12px; color:#6f6f6f; padding:10px 0 4px; border-top:1px solid #d9d9d4; position:relative; }
+  .mm-foot .mm-arrow::after { content:""; position:absolute; right:0; top:-5px; border:4.5px solid transparent; border-left:7px solid #d9d9d4; border-right:0; }
+  .mm-table { margin-top:16px; border-top:1px solid #efefec; padding-top:12px; }
+  .mm-table summary { cursor:pointer; font-size:13px; font-weight:700; color:#111; }
+  .mm-not { margin-top:28px; display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:12px 24px; align-items:center; padding:18px 22px; border:1px dashed #cfcfca; border-radius:12px; }
+  .mm-not-list { display:flex; gap:8px; flex-wrap:wrap; }
+  .mm-not-list s { font-size:13px; color:#8a8a8a; padding:5px 12px; border-radius:999px; background:#fff; border:1px solid #e4e4e0; }
+  .mm-mk:hover, .mm-mk:focus, .mm-bar:hover, .mm-bar:focus { z-index:6; }
+  @media (max-width:860px){
+    .mm-not { grid-template-columns:1fr; }
+    .mm { padding:22px 16px 16px !important; }
+    .mm-grid { min-width:620px; }
+    .mm-row { grid-template-columns:140px minmax(0,1fr); }
+    .mm-lab { position:sticky; left:0; z-index:4; background:#fff; padding-right:12px; }
+    .mm-lab span { display:none; }
+    .mm-head .mm-lab span.mm-ax { display:inline; }
+  }
+</style>
+<style>
+  /* Readability fixes: nothing clipped, squeezed, or overlapping at any width */
+  .wp-nav5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+  .wp-journey { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+  .wp-journey .quote, .wp-nav5 .card { overflow-wrap:break-word; }
+  .wp-flow-wrap .flow { flex-wrap:wrap; min-width:0; row-gap:10px; }
+  .wp-flow-wrap .node { white-space:normal; }
+  .tbl .pill { display:table; margin:6px 0 2px; white-space:nowrap; line-height:1.3; vertical-align:middle; }
+  .tbl td { overflow-wrap:break-word; }
+  .feat-k dd, .feat-k dt { overflow-wrap:break-word; }
+  @media (max-width:1100px){ .wp-nav5 { grid-template-columns:repeat(3,minmax(0,1fr)); } .wp-journey { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:720px){ .wp-nav5, .wp-journey { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:480px){ .wp-nav5, .wp-journey { grid-template-columns:1fr; } .wp-flow-wrap .arrow { transform:rotate(90deg); } .wp-flow-wrap .flow { flex-direction:column; align-items:stretch; } .wp-flow-wrap .arrow { align-self:center; } }
+
+  /* Success-metrics tooltip: one floating layer, placed by script so it never clips or leaves the screen */
+  .wp-js .mm-mk .mm-tip, .wp-js .mm-bar .mm-tip { display:none; }
+  .mm-float { position:fixed; z-index:9999; top:0; left:0; box-sizing:border-box; width:max-content; max-width:min(300px, calc(100vw - 24px)); min-width:180px; background:#111; color:#ddd; font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; line-height:1.5; padding:12px 14px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.25); white-space:normal; overflow-wrap:break-word; text-align:left; pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .15s ease, transform .15s ease; }
+  .mm-float.on { opacity:1; transform:none; }
+  .mm-float b { display:block; color:#fff; font-size:13px; margin-bottom:4px; }
+  .mm-float::after { content:""; position:absolute; width:10px; height:10px; background:#111; transform:rotate(45deg); left:var(--ax,50%); margin-left:-5px; }
+  .mm-float[data-side="top"]::after { bottom:-5px; }
+  .mm-float[data-side="bottom"]::after { top:-5px; }
+  .mm-float[data-side="left"]::after, .mm-float[data-side="right"]::after { top:var(--ay,50%); margin-top:-5px; left:auto; margin-left:0; }
+  .mm-float[data-side="left"]::after { right:-5px; }
+  .mm-float[data-side="right"]::after { left:-5px; }
+  @media (prefers-reduced-motion: reduce){ .mm-float { transition:none; } }
+</style>
+<style>
+  /* Final solution screens: same fade-up reveal as the rest of the page, gently staggered within a feature */
+  .wp-shot.rv { transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .feat-media .g2 > .wp-shot:nth-child(2), .feat-media .g2 > div:nth-child(2) .wp-shot, .feat-media .g3 > .wp-shot:nth-child(2) { transition-delay:0.1s; }
+  .feat-media .g3 > .wp-shot:nth-child(3) { transition-delay:0.2s; }
+  .feat-media > .wp-shot + .wp-shot, .feat-media > .wp-shot + .g2 .wp-shot:first-child, .feat-media > .wp-shot + .g3 .wp-shot:first-child { transition-delay:0.08s; }
+</style>
+<style>@media (max-width:900px){ #wp-ds-row { grid-template-columns:1fr !important; } }</style>
+<style>
+  /* Design decisions: the standout moment of each feature */
+  .dd-card { position:relative; margin-top:28px; background:#fff; border:1px solid #E4E1FA; border-left:4px solid #3A2BFF; border-radius:14px; padding:22px 24px 18px; box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 14px 34px rgba(58,43,255,0.07); }
+  .dd-lbl { display:flex; align-items:center; gap:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#3A2BFF; font-weight:600; }
+  .dd-n { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; padding:0 6px; border-radius:6px; background:#3A2BFF; color:#fff; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:0.02em; }
+  .dd-stmt { font-size:clamp(22px, 2.1vw, 28px); font-weight:800; line-height:1.2; letter-spacing:-0.02em; color:#111; margin:14px 0 18px; text-wrap:balance; }
+  .dd-stmt mark { background:linear-gradient(to top, #F5D547 36%, transparent 36%); color:inherit; padding:0 2px; }
+  .dd-rows { display:grid; grid-template-columns:84px minmax(0,1fr); gap:0 16px; margin:0; border-top:1px solid #EEECF8; }
+  .dd-rows dt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#6f6f6f; padding:12px 0 0; }
+  .dd-rows dd { margin:0; font-size:14.5px; line-height:1.55; color:#333; padding:10px 0; }
+  .dd-rows dt:nth-of-type(2), .dd-rows dd:nth-of-type(2) { border-top:1px solid #EEECF8; }
+  .dd-rows dt:nth-of-type(2) { color:#8a6d00; }
+  .dd-index { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:36px; }
+  .dd-i { display:flex; flex-direction:column; gap:10px; padding:18px 18px 16px; background:#fff; border:1px solid #eceae4; border-top:3px solid #3A2BFF; border-radius:12px; color:#111; transition:transform .2s ease, box-shadow .2s ease; }
+  .dd-i:hover, .dd-i:focus-visible { transform:translateY(-2px); box-shadow:0 12px 28px rgba(17,17,17,0.08); }
+  .dd-i b { font-size:16px; line-height:1.3; letter-spacing:-0.01em; }
+  .dd-i .dd-n { align-self:flex-start; }
+  .dd-area { margin-top:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#6f6f6f; }
+  .feat { scroll-margin-top:96px; }
+  .wp-scope { display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:8px 32px; align-items:baseline; }
+  @media (max-width:720px){ .wp-scope { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:1100px){ .dd-index { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:720px){ .dd-index { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:340px){ .dd-index { grid-template-columns:1fr; } }
+  @media (max-width:480px){ .dd-index { gap:10px; } .dd-i { padding:14px 14px 12px; } .dd-i b { font-size:15px; } .dd-rows { grid-template-columns:1fr; } .dd-rows dt { padding-top:12px; } .dd-rows dd { padding-top:4px; } .dd-rows dd:nth-of-type(2) { border-top:none; } .dd-card { padding:20px 18px 16px; } }
+</style>
+<style>
+  /* Simulator screen recording */
+  .wp-video { position:relative; }
+  .wp-video video { display:block; width:100%; height:auto; aspect-ratio:16 / 10; background:#F5F5F1; }
+  .rec-dot { margin-left:auto !important; width:8px; height:8px; border-radius:50%; background:#E5484D; box-shadow:0 0 0 3px rgba(229,72,77,0.18); animation:recPulse 1.6s ease-in-out infinite; }
+  @keyframes recPulse { 50% { opacity:0.35; } }
+  .vid-toggle { position:absolute; right:12px; bottom:12px; font:600 12px/1 'Helvetica Neue',Arial,sans-serif; letter-spacing:0.02em; color:#fff; background:rgba(17,17,17,0.78); border:none; border-radius:999px; padding:8px 14px; cursor:pointer; backdrop-filter:blur(6px); }
+  .vid-toggle:hover { background:#111; }
+  .vid-toggle:focus-visible { outline:2px solid #3A2BFF; outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ .rec-dot { animation:none; } }
+</style>
+<style>
+  /* Full-width feature (Plan): context and decision first, then the recording at a readable size */
+  .feat-wide { display:block; margin-top:88px; }
+  .fw-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px; align-items:end; }
+  .fw-head .dd-card { margin-top:0; }
+  .fw-media { margin-top:32px; }
+  .fw-media .wp-video { max-width:1100px; margin:0 auto; }
+  .fw-media > .cap2 { max-width:1100px; margin-left:auto; margin-right:auto; }
+  .fw-media > .g2 { max-width:1100px; margin-left:auto !important; margin-right:auto !important; }
+  @media (max-width:860px){ .fw-head { grid-template-columns:1fr; gap:20px; } .feat-wide { margin-top:56px; } }
+  /* Scope decision: same card, neutral accent */
+  .dd-scope { border-left-color:#6f6f6f; border-color:#e6e6e2; box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 14px 34px rgba(17,17,17,0.05); max-width:880px; }
+  .dd-scope .dd-lbl { color:#555; }
+  .dd-scope .dd-n { background:#555; }
+  /* Measuring success: tighter rows */
+  .mm-row .mm-lab { padding:9px 16px 9px 0; }
+  .mm-track { min-height:44px; }
+  .mm-not-inline { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:18px 0 28px; }
+  .mm-not-inline .lbl { margin-right:6px; }
+  .mm-not-inline s { font-size:13px; color:#8a8a8a; padding:5px 12px; border-radius:999px; background:#fff; border:1px solid #e4e4e0; }
+</style>
+<style>
+  /* Brief vs. reframe, and the considerations table */
+  .brief-pair { display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); gap:0; align-items:stretch; margin-top:48px; }
+  .brief-card { background:#fff; border:1px solid #e6e4f5; border-radius:12px; padding:32px; }
+  .brief-q { font-size:18px; line-height:1.5; color:#333; margin:0; font-style:italic; }
+  .brief-arrow { display:flex; align-items:center; justify-content:center; font-size:22px; color:#3A2BFF; }
+  .brief-link { white-space:nowrap; font-weight:700; color:#3A2BFF; font-size:13px; margin-left:4px; }
+  .brief-link:hover { text-decoration:underline; }
+  @media (max-width:860px){ .brief-pair { grid-template-columns:1fr; } .brief-arrow { height:40px; } .brief-arrow span { display:inline-block; transform:rotate(90deg); } .brief-card { padding:24px; } }
+</style>
+<style>
+  .cast { display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin-top:24px; }
+  .cast-p { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #e4e4e0; border-radius:999px; padding:5px 14px 5px 5px; font-size:14px; color:#111; }
+  .cast-p b { width:24px; height:24px; border-radius:50%; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; }
+</style>
+<style>
+  .wp-constraints { margin:20px 0 0; font-size:14.5px; line-height:1.6; color:#444; max-width:900px; }
+  .wp-constraints .lbl { display:block; margin-bottom:6px; }
+  .wp-constraints b { color:#111; }
+  @media (max-width:720px){ .wp .chapters { display:none; } }
+</style>
+<style>
+  /* WEL page: warm accent on the shared portfolio system */
+  .wel .eb .n { color:#A85B35; }
+  .wel .dark .eb .n { color:#E9B99A; }
+  .wel .sec.tint { background:#FBF5EF; }
+  .wel .wel-c { color:#A85B35; }
+  .wel .chapters { display:none; }
+  .wel-logo { display:block; width:min(300px, 70%); height:auto; }
+  .wel-hero-art { position:relative; padding:0 0 40px 56px; }
+  .wel-hero-img { display:block; width:100%; max-width:520px; margin-left:auto; height:auto; border-radius:22px; box-shadow:0 1px 2px rgba(17,17,17,0.06), 0 24px 50px rgba(17,17,17,0.14); }
+  .wel-hero-phone { position:absolute; left:-48px; bottom:0; width:30%; max-width:160px; }
+  @media (max-width:1100px){ .wel-hero-phone { left:-24px; } }
+  @media (max-width:720px){ .wel-hero-phone { left:-12px; width:28%; } }
+  .device > video.screen { width:100%; aspect-ratio:9 / 16; object-fit:cover; background:#111; }
+  .wel-area { display:block; color:#111; transition:transform .2s ease, box-shadow .2s ease; }
+  .wel-area:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(17,17,17,0.08); color:#111; }
+  .wel-phones { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; margin-top:44px; }
+  .wel-phone { margin:0; }
+  .wel-phone .device { position:relative; display:block; width:100%; max-width:280px; margin:0 auto; }
+  .wel-phone figcaption { max-width:280px; margin:14px auto 0; display:flex; flex-direction:column; gap:3px; font-size:14px; color:#555; line-height:1.45; }
+  .wel-phone figcaption b { color:#111; font-size:15px; }
+  .vid-ctrls { position:absolute; left:16px; right:16px; bottom:16px; display:flex; justify-content:space-between; gap:8px; line-height:normal; }
+  .vid-ctrls .vid-toggle { position:static; }
+  .vid-sound { font:600 12px/1 'Helvetica Neue',Arial,sans-serif; letter-spacing:0.02em; color:#fff; background:rgba(17,17,17,0.78); border:none; border-radius:999px; padding:8px 12px; cursor:pointer; backdrop-filter:blur(6px); }
+  .vid-sound.on { background:#fff; color:#111; }
+  .vid-sound:focus-visible { outline:2px solid #A85B35; outline-offset:2px; }
+  .wel-art { display:block; width:100%; max-width:460px; height:auto; border-radius:18px; box-shadow:0 1px 2px rgba(17,17,17,0.06), 0 18px 40px rgba(17,17,17,0.10); }
+  .wel-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .wel-chips span { font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; background:#FBF5EF; border:1px solid #F0DCCB; color:#5a3a26; }
+  @media (max-width:1100px){ .wel-phones { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:640px; margin-left:auto; margin-right:auto; } }
+  @media (max-width:720px){ .wel-hero-art { padding:0 0 32px 40px; margin-top:24px; } }
+  @media (max-width:420px){ .wel-phones { gap:16px; } .vid-ctrls { left:10px; right:10px; bottom:10px; } .vid-ctrls button { padding:7px 9px; font-size:11px; } }
+</style>
+<style>
+  .wel-skills { row-gap:28px; }
+  .wel-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:44px; padding-top:28px; border-top:1px solid #333; }
+  .wel-tools .lbl { color:#E9B99A; margin-right:8px; flex-basis:100%; margin-bottom:4px; }
+  .wel-tool { display:inline-flex; flex-direction:column; gap:2px; padding:10px 16px; border:1px solid #3a3a3a; border-radius:12px; font-size:12.5px; color:#aaa; line-height:1.35; }
+  .wel-tool b { color:#fff; font-size:14.5px; }
+  .wel-skills > div { border-top:1px solid #333; padding-top:18px; }
+  .wel-skills b { display:block; font-size:16px; margin-bottom:6px; color:#fff; }
+  .wel-skills span { font-size:14.5px; color:#bbb; line-height:1.55; }
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" class="wel" style="font-family:'Helvetica Neue',Arial,sans-serif;background:#fff;color:#111;width:100%;min-height:100vh;">
+
+  <!-- NAV -->
+  <div class="nav" style="display:flex;align-items:center;justify-content:space-between;padding:28px 48px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10;">
+    <a href="./Gianna Silva Portfolio.dc.html" style="font-weight:800;font-size:18px;letter-spacing:0.5px;color:#111;">GIANNA SILVA</a>
+    <div class="navlinks" style="display:flex;align-items:center;gap:36px;font-size:14px;font-weight:700;letter-spacing:0.5px;">
+      <a href="./Gianna Silva About.dc.html">ABOUT</a>
+      <a href="./Gianna Silva Portfolio.dc.html#work">WORK</a>
+      <a href="./Gianna Silva Resume.dc.html">RESUME</a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div style="padding:80px 48px 0;">
+    <div class="split" style="align-items:center;">
+      <div>
+        <div class="fadeup" style="font-size:20px;color:#555;font-weight:500;margin-bottom:18px;animation-delay:0.05s;">Marketing Internship · 2026</div>
+        <h1 class="h1 fadeup" style="animation-delay:0.12s;margin:0;"><img class="wel-logo" src="uploads/wel/logo-black.png" alt="WEL"></h1>
+        <p class="lead fadeup" style="margin-top:28px;animation-delay:0.2s;">Partnership content, social media, and WEL's first Black Friday campaign, for a daily electrolyte mix made for hydration and skin.</p>
+        <div class="fadeup" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;animation-delay:0.28s;">
+          <a href="#partners" style="font-size:14px;font-weight:700;letter-spacing:0.5px;padding:12px 24px;border-radius:999px;color:#fff;background:#111;">Watch the content ↓</a>
+          <a href="#black-friday" style="font-size:14px;font-weight:700;letter-spacing:0.5px;border:1px solid #111;padding:12px 24px;border-radius:999px;color:#111;">See Black Friday ↓</a>
+        </div>
+      </div>
+      <div class="fadeup wel-hero-art" style="animation-delay:0.2s;">
+        <img class="wel-hero-img" src="uploads/wel/hero-product.jpg" alt="WEL Daily Hydration electrolyte mix in peach mango, next to a WEL bottle of iced drink, surrounded by peaches and mango">
+        <div class="device wel-hero-phone">
+          <video class="screen wp-demo" src="uploads/wel/jetset.mp4" poster="uploads/wel/jetset.jpg" muted loop playsinline preload="metadata" aria-label="JETSET Pilates x WEL partnership video"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="g4" style="margin-top:64px;padding:24px 0 56px;border-top:1px solid #eee;">
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:0.6s;">Role</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:0.7s;">Marketing Intern</span><span class="meta-up" style="display:block;font-size:14px;color:#555;margin-top:2px;animation-delay:0.75s;">Working directly with the founder</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:0.8s;">Timeline</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:0.9s;">2026, present</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:1s;">Focus</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:1.1s;">Content, partnerships, campaigns</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:1.2s;">Tools</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:1.3s;">Canva, Instagram Edits, FigJam, Slack, Claude</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 01 OVERVIEW ============ -->
+  <div class="sec" id="overview">
+    <div class="eb rv"><span class="n">01</span>Overview</div>
+    <h2 class="h2 rv">Turning brand goals into content people stop for.</h2>
+    <p class="lead">At WEL I work directly with the founder, translating brand goals into social and digital content and balancing creative direction with what the audience needs. My work spans three areas.</p>
+    <div class="g3" style="margin-top:36px;">
+      <a class="card wel-area rv" href="#partners"><div class="lbl wel-c">Partnerships</div><div style="font-size:20px;font-weight:800;margin:10px 0 8px;">Content with partner brands</div><p class="body" style="font-size:15px;margin:0;">JETSET Pilates, Othership, The Shelf, and Barry's.</p></a>
+      <a class="card wel-area rv" href="#black-friday"><div class="lbl wel-c">Campaign</div><div style="font-size:20px;font-weight:800;margin:10px 0 8px;">WEL's first Black Friday</div><p class="body" style="font-size:15px;margin:0;">Early access page, website banners and pop-ups, and the email graphic.</p></a>
+      <a class="card wel-area rv" href="#reflection"><div class="lbl wel-c">Strategy</div><div style="font-size:20px;font-weight:800;margin:10px 0 8px;">Social content strategy</div><p class="body" style="font-size:15px;margin:0;">Trend and competitor research that shapes what WEL posts.</p></a>
+    </div>
+  </div>
+
+  <!-- ============ 02 PARTNERSHIPS ============ -->
+  <div class="sec tint" id="partners">
+    <div class="eb rv"><span class="n">02</span>Partnership Content</div>
+    <h2 class="h2 rv">On location with partners.</h2>
+    <p class="lead">Each video puts WEL where its audience already is: after a Pilates class, at a bathhouse, on a wellness store shelf. The product shows up in someone's hand, not in a pitch.</p>
+    <div class="wel-phones">
+      <figure class="wel-phone rv">
+        <div class="device"><video class="screen wp-demo" src="uploads/wel/jetset.mp4" poster="uploads/wel/jetset.jpg" muted loop playsinline preload="metadata" aria-label="JETSET Pilates x WEL: post-class WEL drinks at a modern Pilates studio"></video><div class="vid-ctrls"><button class="vid-toggle" type="button" aria-label="Pause the video">Pause</button><button class="vid-sound" type="button" aria-label="Turn sound on">Sound off</button></div></div>
+        <figcaption><b>JETSET Pilates × WEL</b><span>Post-class drinks at a modern Pilates studio.</span></figcaption>
+      </figure>
+      <figure class="wel-phone rv">
+        <div class="device"><video class="screen wp-demo" src="uploads/wel/othership.mp4" poster="uploads/wel/othership.jpg" muted loop playsinline preload="metadata" aria-label="WEL x Othership: WEL tastings served at a bathhouse"></video><div class="vid-ctrls"><button class="vid-toggle" type="button" aria-label="Pause the video">Pause</button><button class="vid-sound" type="button" aria-label="Turn sound on">Sound off</button></div></div>
+        <figcaption><b>WEL × Othership</b><span>Tastings served at a bathhouse.</span></figcaption>
+      </figure>
+      <figure class="wel-phone rv">
+        <div class="device"><video class="screen wp-demo" src="uploads/wel/shelf.mp4" poster="uploads/wel/shelf.jpg" muted loop playsinline preload="metadata" aria-label="The Shelf x WEL: WEL stocked at a wellness store"></video><div class="vid-ctrls"><button class="vid-toggle" type="button" aria-label="Pause the video">Pause</button></div></div>
+        <figcaption><b>The Shelf × WEL</b><span>WEL stocked at a wellness store.</span></figcaption>
+      </figure>
+      <figure class="wel-phone rv">
+        <div class="device"><video class="screen wp-demo" src="uploads/wel/boba.mp4" poster="uploads/wel/boba.jpg" muted loop playsinline preload="metadata" aria-label="WEL boba recipe video"></video><div class="vid-ctrls"><button class="vid-toggle" type="button" aria-label="Pause the video">Pause</button><button class="vid-sound" type="button" aria-label="Turn sound on">Sound off</button></div></div>
+        <figcaption><b>WEL boba</b><span>Recipe content: WEL as a boba drink.</span></figcaption>
+      </figure>
+    </div>
+    <p class="cap2" style="margin-top:20px;">Videos play muted. Tap "Sound off" on any video to hear it.</p>
+  </div>
+
+  <!-- ============ 03 BLACK FRIDAY ============ -->
+  <div class="sec" id="black-friday">
+    <div class="eb rv"><span class="n">03</span>Campaign</div>
+    <h2 class="h2 rv">WEL's first Black Friday.</h2>
+    <div class="split" style="margin-top:36px;align-items:start;">
+      <div class="rv"><img class="wel-art" src="uploads/wel/black-friday.jpg" alt="WEL Black Friday graphic: Your winter skin is thirsty. Daily electrolytes with hyaluronic acid and ceramides, 25% off and free shipping, ends Monday." loading="lazy"></div>
+      <div>
+        <p class="body" style="font-size:18px;line-height:1.6;margin:0 0 20px;">I designed WEL's first Black Friday campaign across the site and inbox.</p>
+        <div class="wel-chips"><span>Early access page</span><span>Website banners</span><span>Pop-ups</span><span>Email graphic</span></div>
+        <div class="lbl" style="margin:32px 0 6px;">Design choices</div>
+        <div class="row"><b>Lead with a need, not a discount</b><span>"Your winter skin is thirsty" ties the sale to the season and the product's benefit.</span></div>
+        <div class="row"><b>One product, one line of benefits</b><span>Daily electrolytes with hyaluronic acid and ceramides, in a single sentence.</span></div>
+        <div class="row"><b>Offer and deadline together</b><span>"25% off + free shipping. Ends Monday." Everything a shopper needs to act, in one line.</span></div>
+        <div class="row"><b>Black Friday on the ribbon</b><span>The sale shows up in the product photo, so the headline stays calm and on-brand.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 04 SKILLS ============ -->
+  <div class="sec dark" id="reflection">
+    <div class="eb rv"><span class="n">04</span>Skills I Gained</div>
+    <h2 class="h2 rv" style="max-width:26ch;">The same habit as my product work: start from the audience.</h2>
+    <div class="g3 wel-skills" style="margin-top:40px;">
+      <div class="rv"><b>Social media content strategy</b><span>Planning what WEL posts and why, for each platform and audience.</span></div>
+      <div class="rv"><b>Trend analysis</b><span>Spotting formats and topics gaining traction, and adapting them to WEL's voice.</span></div>
+      <div class="rv"><b>Competitive analysis</b><span>Studying how other wellness brands show up, to find where WEL can stand out.</span></div>
+      <div class="rv"><b>Creative direction</b><span>Setting the look and tone across partner shoots, edits, and campaign graphics.</span></div>
+      <div class="rv"><b>Content creation</b><span>Short-form video, shot and edited for social.</span></div>
+      <div class="rv"><b>Campaign design</b><span>Web and email assets for WEL's first Black Friday.</span></div>
+    </div>
+    <div class="wel-tools rv"><span class="lbl">Tools I used</span><span class="wel-tool"><b>Canva</b>Campaign graphics</span><span class="wel-tool"><b>Instagram Edits</b>Video editing</span><span class="wel-tool"><b>FigJam</b>Planning and brainstorming</span><span class="wel-tool"><b>Slack</b>Working with the founder and team</span><span class="wel-tool"><b>Claude</b>Research and copy drafts</span></div>
+  </div>
+
+  <!-- NEXT -->
+  <a href="./WealthPath Case Study.dc.html" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:56px 48px;border-top:1px solid #eee;color:#111;flex-wrap:wrap;">
+    <div><div class="lbl" style="margin-bottom:8px;">Next case study</div><div style="font-size:32px;font-weight:800;">WealthPath</div></div>
+    <span style="font-size:28px;" aria-hidden="true">→</span>
+  </a>
+
+
+  <!-- FOOTER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:40px 48px;border-top:1px solid #eee;font-size:15px;color:#666;flex-wrap:wrap;gap:16px;">
+    <a href="./Gianna Silva Portfolio.dc.html#work" style="color:#666;">← back to work</a>
+    <div style="display:flex;gap:28px;align-items:center;">
+      <a href="https://www.linkedin.com/in/gianna-silva-berau%CC%81n-68a429285" target="_blank" style="color:#666;">linkedin</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+
+  componentDidMount() {
+    this._tries = 0;
+    this.setupReveal();
+    this.installMetricTips();
+    this.installDemoVideo();
+  }
+
+  // Scroll reveal: hide each .rv / .tds-rv until it scrolls into view, then fade it up.
+  // IntersectionObserver measures against the real browser viewport, so this also works
+  // when the page is shown inside a frame. New elements (page switches) are picked up automatically.
+  installScrollReveal() {
+    if (this._sr || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let heard = false;
+    const io = new IntersectionObserver((entries) => {
+      heard = true;
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    const scan = () => {
+      document.querySelectorAll('.rv:not(.sr-w), .tds-rv:not(.sr-w)').forEach((el) => {
+        el.classList.add('sr-w', 'pending');
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Safety net: if the observer never reports back, show everything instead of leaving it hidden.
+    const safety = setTimeout(() => {
+      if (!heard) document.querySelectorAll('.pending').forEach((el) => el.classList.add('in'));
+    }, 2500);
+    this._sr = { io, mo, safety };
+  }
+
+  teardownScrollReveal() {
+    if (!this._sr) return;
+    this._sr.io.disconnect(); this._sr.mo.disconnect(); clearTimeout(this._sr.safety);
+    this._sr = null;
+  }
+
+  setupReveal() { this.installScrollReveal(); }
+
+  // Simulator recording: muted autoplay loop, a Pause/Play control, and no autoplay for reduced motion.
+  installDemoVideo() {
+    if (this._dv) return;
+    const root = this.rootRef.current; if (!root) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = (v) => { const box = v.parentElement; if (!box) return; const b = box.querySelector('.vid-toggle'); if (b) { const p = v.paused; b.textContent = p ? 'Play' : 'Pause'; b.setAttribute('aria-label', p ? 'Play the video' : 'Pause the video'); } const s = box.querySelector('.vid-sound'); if (s) { s.textContent = v.muted ? 'Sound off' : 'Sound on'; s.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); s.classList.toggle('on', !v.muted); } };
+    const vids = Array.from(root.querySelectorAll('video.wp-demo'));
+    const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target; if (v._userPaused || reduce) return;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.25 }) : null;
+    vids.forEach((v) => {
+      v.muted = true; v.setAttribute('muted', ''); v.playsInline = true;
+      v.addEventListener('play', () => sync(v)); v.addEventListener('pause', () => sync(v)); v.addEventListener('volumechange', () => sync(v));
+      if (io) io.observe(v); else if (!reduce) v.play().catch(() => {});
+      sync(v);
+    });
+    const click = (e) => {
+      const snd = e.target && e.target.closest ? e.target.closest('.vid-sound') : null;
+      if (snd) {
+        const v = snd.parentElement.parentElement.querySelector('video'); if (!v) return;
+        const turnOn = v.muted;
+        vids.forEach((o) => { if (o !== v && !o.muted) o.muted = true; });
+        v.muted = !turnOn ? true : false;
+        if (turnOn) { v._userPaused = false; v.play().catch(() => {}); }
+        return;
+      }
+      const b = e.target && e.target.closest ? e.target.closest('.vid-toggle') : null; if (!b) return;
+      const v = (b.closest('.device, .wp-video') || b.parentElement).querySelector('video'); if (!v) return;
+      if (v.paused) { v._userPaused = false; v.play().catch(() => {}); } else { v._userPaused = true; v.pause(); }
+    };
+    root.addEventListener('click', click);
+    this._dv = () => { root.removeEventListener('click', click); if (io) io.disconnect(); };
+  }
+
+  // Success-metrics tooltips: a single floating tooltip attached to <body>, so it can't be clipped by the
+  // chart's scroll container. It sizes to its text, then picks top, bottom, right or left by available space
+  // and stays inside the viewport.
+  installMetricTips() {
+    if (this._mt) return;
+    const root = this.rootRef.current; if (!root) return;
+    root.classList.add('wp-js');
+    const tip = document.createElement('div');
+    tip.className = 'mm-float'; tip.setAttribute('role', 'tooltip'); tip.id = 'mm-float-tip';
+    document.body.appendChild(tip);
+    let cur = null;
+    const M = 12, GAP = 10;
+    const place = () => {
+      if (!cur) return;
+      const r = cur.getBoundingClientRect();
+      const sc = cur.closest('.scrollx');
+      let L = r.left, R = r.right;
+      if (sc) { const s = sc.getBoundingClientRect(); L = Math.max(L, s.left); R = Math.min(R, s.right); if (R <= L) { L = r.left; R = r.right; } }
+      L = Math.max(L, 0); R = Math.min(R, window.innerWidth);
+      const cx = (L + R) / 2, cy = (r.top + r.bottom) / 2;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      tip.style.maxWidth = Math.min(300, vw - M * 2) + 'px';
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const room = { top: r.top - M, bottom: vh - r.bottom - M, right: vw - R - M, left: L - M };
+      let side = room.top >= h + GAP ? 'top' : room.bottom >= h + GAP ? 'bottom'
+        : room.right >= w + GAP ? 'right' : room.left >= w + GAP ? 'left'
+        : (room.top >= room.bottom ? 'top' : 'bottom');
+      let x, y;
+      if (side === 'top' || side === 'bottom') {
+        x = Math.min(Math.max(cx - w / 2, M), vw - w - M);
+        y = side === 'top' ? r.top - h - GAP : r.bottom + GAP;
+        y = Math.min(Math.max(y, M), Math.max(M, vh - h - M));
+        tip.style.setProperty('--ax', Math.min(Math.max(cx - x, 14), w - 14) + 'px');
+      } else {
+        x = side === 'right' ? R + GAP : L - w - GAP;
+        y = Math.min(Math.max(cy - h / 2, M), Math.max(M, vh - h - M));
+        tip.style.setProperty('--ay', Math.min(Math.max(cy - y, 14), h - 14) + 'px');
+      }
+      tip.dataset.side = side;
+      tip.style.left = Math.round(x) + 'px'; tip.style.top = Math.round(y) + 'px';
+    };
+    const show = (el) => {
+      const src = el.querySelector('.mm-tip'); if (!src) return;
+      cur = el; tip.innerHTML = src.innerHTML;
+      el.setAttribute('aria-describedby', tip.id);
+      tip.classList.remove('on'); place(); requestAnimationFrame(() => tip.classList.add('on'));
+    };
+    const hide = () => { if (cur) cur.removeAttribute('aria-describedby'); cur = null; tip.classList.remove('on'); };
+    const target = (e) => e.target && e.target.closest ? e.target.closest('.mm-mk, .mm-bar') : null;
+    const over = (e) => { const t = target(e); if (t && t !== cur) show(t); };
+    const out = (e) => { const t = target(e); if (t && t === cur && !t.contains(e.relatedTarget)) hide(); };
+    const key = (e) => { if (e.key === 'Escape') hide(); };
+    const tap = (e) => { const t = target(e); if (!t && cur) hide(); };
+    const move = () => { if (cur) place(); };
+    root.addEventListener('mouseover', over); root.addEventListener('mouseout', out);
+    root.addEventListener('focusin', over); root.addEventListener('focusout', out);
+    document.addEventListener('keydown', key); document.addEventListener('pointerdown', tap);
+    window.addEventListener('scroll', move, true); window.addEventListener('resize', move);
+    this._mt = () => {
+      root.removeEventListener('mouseover', over); root.removeEventListener('mouseout', out);
+      root.removeEventListener('focusin', over); root.removeEventListener('focusout', out);
+      document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', tap);
+      window.removeEventListener('scroll', move, true); window.removeEventListener('resize', move);
+      tip.remove(); root.classList.remove('wp-js');
+    };
+  }
+
+
+  componentWillUnmount() {
+    this.teardownScrollReveal();
+    if (this._mt) { this._mt(); this._mt = null; }
+    if (this._dv) { this._dv(); this._dv = null; }
+  }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>

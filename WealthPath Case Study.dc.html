@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="49479b27-0f83-4443-b40c-e3aeb1c7fbf1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WealthPath Case Study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#fff; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  .fadeup { animation:fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes metaUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+  .meta-up { display:block; animation:metaUp 1.2s cubic-bezier(.16,.8,.24,1) both; }
+  @media (prefers-reduced-motion: reduce) { .fadeup { animation:none; } }
+  a { color:#111; text-decoration:none; }
+  a:hover { color:#555; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .sec { padding:96px 48px; border-top:1px solid #eee; scroll-margin-top:80px; }
+  .sec.dark { background:#111; color:#fff; border-top:none; }
+  .sec.tint { background:#f7f7f5; }
+  .eb { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#666; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .eb .n { color:#5A6B3E; font-weight:700; }
+  .dark .eb { color:#bbb; } .dark .eb .n { color:#9BAA7C; }
+  .h1 { font-size:72px; line-height:1.0; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .h2 { font-size:36px; line-height:1.12; font-weight:800; letter-spacing:-0.01em; max-width:22ch; margin:0 0 20px; }
+  .h3 { font-size:22px; font-weight:800; margin:72px 0 8px; }
+  .h3sub { font-size:15px; color:#666; margin:0 0 28px; max-width:62ch; line-height:1.5; }
+  .dark .h3sub { color:#aaa; }
+  .lead { font-size:19px; color:#444; line-height:1.55; max-width:62ch; margin:0; }
+  .dark .lead { color:#ccc; }
+  .body { font-size:16px; color:#444; line-height:1.6; margin:0; }
+  .dark .body { color:#ccc; }
+  .lbl { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; }
+  .dark .lbl { color:#aaa; }
+  .g2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+  .g3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .g4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+  .g5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; background:#333; }
+  .split { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:start; }
+  .card { border:1px solid #eee; border-radius:10px; padding:24px; background:#fff; }
+  .shot { border:1px solid #eee; border-radius:10px; overflow:hidden; background:#fff; }
+  .shot-h { padding:10px 16px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+  .shot-b { padding:24px; background:#f7f7f5; display:flex; justify-content:center; }
+  .cap { padding-top:14px; }
+  .cap b { display:block; font-size:15px; margin-bottom:4px; }
+  .cap span { font-size:13.5px; color:#666; line-height:1.45; }
+  .row { padding:16px 0; border-bottom:1px solid #eee; }
+  .row:last-child { border-bottom:none; }
+  .row b { display:block; font-size:15px; margin-bottom:4px; }
+  .row span { font-size:14px; color:#666; line-height:1.5; }
+  .pill { display:inline-block; border:1px solid #ddd; padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; color:#333; background:#fff; }
+  .dark .pill { border-color:#444; color:#ccc; background:transparent; }
+  .stat { padding:28px 0 0; border-top:2px solid #111; }
+  .stat .v { font-size:44px; font-weight:800; letter-spacing:-0.02em; line-height:1; }
+  .stat .t { font-size:14px; color:#555; margin-top:10px; line-height:1.45; max-width:24ch; }
+  .chapters { display:flex; gap:8px; flex-wrap:wrap; }
+  .chapters a { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#444; border:1px solid #e3e3e3; padding:7px 12px; border-radius:999px; transition:background 0.2s ease,color 0.2s ease; }
+  .chapters a:hover { background:#111; color:#fff; border-color:#111; }
+  .quote { font-size:15px; font-style:italic; color:#333; line-height:1.45; }
+  .scrollx { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .node { border:1px solid #ddd; background:#fff; color:#111; border-radius:8px; padding:12px 14px; font-size:13.5px; font-weight:700; white-space:nowrap; }
+  .node small { display:block; font-weight:400; color:#666; font-size:12px; margin-top:3px; }
+  .node.key { background:#111; color:#fff; border-color:#111; }
+  .node.key small { color:#bbb; }
+  .arrow { color:#999; font-size:18px; padding:0 6px; flex-shrink:0; }
+  .flow { display:flex; align-items:center; gap:4px; min-width:max-content; padding-bottom:6px; }
+  .tbl { width:100%; border-collapse:collapse; font-size:14.5px; min-width:640px; }
+  .tbl th { text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; font-weight:400; padding:12px 12px 12px 0; border-bottom:1px solid #ddd; }
+  .tbl td { padding:16px 12px 16px 0; border-bottom:1px solid #eee; vertical-align:top; }
+  .tbl td.c { text-align:center; }
+  .tbl th.c { text-align:center; }
+  .tbl .hl { background:#eef1e6; }
+  .yes { color:#3F5A22; font-weight:800; }
+  .no { color:#8a8a8a; }
+  .part { color:#8a6d1f; font-weight:700; }
+  /* Almari's own product UI, shown as an artifact */
+  /* Device frame — one radius system for every mobile screen on the page.
+     Outer radius 34px = inner screen radius 27px + 7px bezel, so the screen edge stays concentric with the frame. */
+  .device { display:inline-block; vertical-align:top; box-sizing:border-box; padding:7px; background:#161616; border-radius:34px; line-height:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06), 0 1px 2px rgba(17,17,17,0.08), 0 12px 32px rgba(17,17,17,0.10); }
+  .device > .screen { display:block; width:100%; height:auto; border-radius:27px; overflow:hidden; background:#fff; }
+  .device > img.screen { -webkit-user-drag:none; }
+  .ph { width:100%; min-height:440px; background:#F7F4EC; border-radius:27px; overflow:hidden; padding:26px 18px 22px; box-sizing:border-box; font-family:'Inter',Helvetica,Arial,sans-serif; color:#2B2A25; line-height:normal; }
+  .serif { font-family:'Fraunces',Georgia,serif; }
+  .ph .t { font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; font-size:21px; line-height:1.15; }
+  .ph .d { font-size:11px; color:#5f5b50; margin:8px 0 14px; line-height:1.45; }
+  .ph .k { font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:#5f5b50; font-weight:700; margin-bottom:8px; }
+  .ph .in { background:#ECE8DD; border-radius:10px; padding:11px 12px; font-family:'Fraunces',Georgia,serif; font-style:italic; font-size:12px; color:#7a7568; }
+  .ph .btn { margin-top:16px; background:#6B7A4F; color:#fff; border-radius:12px; padding:12px; text-align:center; font-size:11.5px; font-weight:700; }
+  .ph .btn.off { background:#C3C7B2; }
+  .ph .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .ph .chip { background:#fff; border:1px solid #e4dfd2; border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:600; }
+  .ph .chip.on { background:#6B7A4F; border-color:#6B7A4F; color:#fff; }
+  .ph .skip { text-align:center; font-size:10.5px; font-style:italic; color:#5f5b50; margin-top:12px; font-family:'Fraunces',Georgia,serif; }
+  .ds { background:#EFE9DB; border-radius:14px; padding:22px; font-family:'Inter',Helvetica,Arial,sans-serif; color:#2B2A25; }
+  .ds .k { font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#4A5A36; font-weight:700; margin-bottom:14px; }
+  .sw { border-radius:10px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,0.06); }
+  .sw div:first-child { height:56px; }
+  .sw div:last-child { padding:8px 10px; font-size:11px; line-height:1.35; }
+  .tag { display:inline-block; border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; color:#fff; }
+  .av { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12px; }
+  .rv { transition:opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
+  .rv.pending:not(.in) { opacity:0; transform:translateY(24px); }
+  .rv.rise { transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .rv.rise.pending:not(.in) { transform:translateY(44px); }
+  .g3 > .rv:nth-child(3n+2) { transition-delay:0.08s; }
+  .g3 > .rv:nth-child(3n+3) { transition-delay:0.16s; }
+  @media (max-width: 900px) {
+    .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .g3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 720px) {
+    .sec { padding:64px 20px; }
+    .h1 { font-size:48px; }
+    .h2 { font-size:28px; }
+    .h3 { margin-top:56px; }
+    .g2, .g3, .split { grid-template-columns:1fr; gap:24px; }
+    .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .g5 { grid-template-columns:1fr; }
+    .nav { padding:18px 20px !important; }
+    .navlinks { gap:16px !important; font-size:12px !important; }
+    .stat .v { font-size:34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rv.pending:not(.in) { opacity:1; transform:none; } .rv { transition:none !important; } }
+  /* Same scroll-linked fade-up as the TNS IRL case study. Browsers without it fall back to the reveal script. */
+  @keyframes tdsUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+</style>
+<script src="./image-slot.js"></script>
+<style>
+  /* WealthPath page accents: indigo + yellow from the product, on the shared portfolio system */
+  .wp .eb .n { color:#3A2BFF; }
+  .wp .dark .eb .n { color:#F5D547; }
+  .wp .tbl .hl { background:#E9E7FF; }
+  .wp .stat { border-top-color:#111; }
+  .browser { border-radius:14px; overflow:hidden; background:#fff; border:1px solid #e4e4e4; box-shadow:0 1px 2px rgba(17,17,17,0.06), 0 18px 40px rgba(17,17,17,0.10); }
+  .dark .browser { border-color:#2a2a2a; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+  .browser-bar { display:flex; align-items:center; gap:6px; padding:10px 14px; background:#F5F5F1; border-bottom:1px solid #e8e8e4; }
+  .browser-bar i { width:9px; height:9px; border-radius:50%; background:#d9d9d4; display:inline-block; }
+  .browser-bar span { margin-left:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:#6f6f6f; }
+  .browser img { display:block; width:100%; height:auto; }
+  .tag-a { display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#5b4b00; background:#FFF5BD; border:1px solid #f0de7a; padding:3px 8px; border-radius:999px; vertical-align:middle; }
+  .dark .tag-a { color:#111; }
+  .feat { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:start; margin-top:72px; }
+  .feat.flip { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+  .feat.flip > .feat-media { order:2; }
+  .feat-k { display:grid; grid-template-columns:118px minmax(0,1fr); gap:6px 16px; margin-top:18px; }
+  .feat-k dt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; padding-top:3px; }
+  .feat-k dd { margin:0 0 10px; font-size:14.5px; color:#333; line-height:1.55; }
+  .cap2 { font-size:13px; color:#666; margin-top:12px; line-height:1.45; }
+  .dark .cap2 { color:#aaa; }
+  .bar { height:8px; border-radius:99px; background:#e6e6e2; overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:99px; }
+  .wf { border:1.5px dashed #b9b9b9; border-radius:14px; padding:20px; background:#fff; }
+  .wf .g { background:#dcdcdc; border-radius:6px; height:14px; margin-bottom:8px; }
+  .wf .l { font-size:12.5px; color:#6f6f6f; margin:10px 0 8px; }
+  .sw { border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.08); background:#fff; }
+  .sw > div:first-child { height:58px; }
+  .sw > div:last-child { padding:8px 10px; font-size:11.5px; line-height:1.4; }
+  .stepnum { width:28px; height:28px; border-radius:50%; background:#F5D547; color:#111; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
+  .walk { display:grid; grid-template-columns:40px minmax(0,1fr); gap:0 16px; }
+  .walk .rail { display:flex; flex-direction:column; align-items:center; }
+  .walk .rail::after { content:""; flex:1; width:2px; background:#e3e3e3; margin-top:6px; }
+  .walk:last-child .rail::after { display:none; }
+  .walk .body2 { padding-bottom:28px; }
+  @media (max-width: 860px) {
+    .feat, .feat.flip { grid-template-columns:1fr; gap:24px; margin-top:56px; }
+    .feat.flip > .feat-media { order:0; }
+    .feat-k { grid-template-columns:1fr; }
+  }
+</style>
+<style>
+  .mm { background:#fff; }
+  .mm-legend { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13px; color:#333; margin-bottom:18px; }
+  .mm-legend > span { display:inline-flex; align-items:center; gap:8px; }
+  .mm-key { width:14px; height:14px; display:inline-flex; align-items:center; justify-content:center; }
+  .mm-key i, .mm-mk i { display:block; width:12px; height:12px; box-shadow:0 0 0 2px #fff; }
+  .mm-key.c i, .mm-mk.c i { border-radius:50%; background:#3A2BFF; }
+  .mm-key.s i, .mm-mk.s i { border-radius:3px; background:#B8860B; }
+  .mm-key.bar { width:22px; height:8px; border-radius:4px; background:#0E8A62; }
+  .mm-grid { min-width:720px; }
+  .mm-row { display:grid; grid-template-columns:230px minmax(0,1fr); align-items:center; border-top:1px solid #efefec; }
+  .mm-row.mm-head, .mm-row.mm-foot { border-top:none; }
+  .mm-lab { padding:14px 16px 14px 0; display:flex; flex-direction:column; gap:3px; }
+  .mm-lab b { font-size:14.5px; color:#111; }
+  .mm-lab span { font-size:12.5px; color:#6f6f6f; line-height:1.4; }
+  .mm-ax { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px !important; letter-spacing:0.06em; text-transform:uppercase; }
+  .mm-track { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; justify-items:center; min-height:56px; }
+  .mm-head .mm-track span { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#6f6f6f; text-align:center; padding:0 6px; }
+  .mm-g { grid-row:1; height:100%; width:1px; background:#efefec; }
+  .mm-g:nth-child(1){grid-column:1;} .mm-g:nth-child(2){grid-column:2;} .mm-g:nth-child(3){grid-column:3;} .mm-g:nth-child(4){grid-column:4;}
+  .mm-mk { grid-row:1; position:relative; z-index:2; width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:default; border-radius:50%; outline:none; }
+  .mm-mk i { width:14px; height:14px; transition:transform .15s ease; }
+  .mm-mk:hover i, .mm-mk:focus-visible i { transform:scale(1.25); }
+  .mm-mk:focus-visible { box-shadow:0 0 0 2px #3A2BFF; }
+  .mm-link { grid-row:1; z-index:1; height:2px; background:#3A2BFF; opacity:0.35; width:calc(100% - (100% / 3) + 0px); justify-self:center; margin-left:0; }
+  .mm-bar { grid-row:1; z-index:2; position:relative; width:calc(100% - 24px); height:22px; border-radius:11px; background:#0E8A62; display:flex; align-items:center; padding:0 12px; outline:none; cursor:default; }
+  .mm-bar:focus-visible { box-shadow:0 0 0 2px #fff, 0 0 0 4px #0E8A62; }
+  .mm-bar-l { font-size:12px; font-weight:700; color:#fff; letter-spacing:0.02em; }
+  .mm-tip { position:absolute; bottom:calc(100% + 8px); left:50%; transform:translate(-50%,4px); width:230px; background:#111; color:#ddd; font-size:12.5px; line-height:1.45; padding:10px 12px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease; z-index:5; text-align:left; font-weight:400; }
+  .mm-tip b { display:block; color:#fff; font-size:12.5px; margin-bottom:3px; }
+  .mm-mk:hover .mm-tip, .mm-mk:focus .mm-tip, .mm-bar:hover .mm-tip, .mm-bar:focus .mm-tip { opacity:1; transform:translate(-50%,0); }
+  .mm-foot .mm-arrow { display:flex; justify-content:space-between; font-size:12px; color:#6f6f6f; padding:10px 0 4px; border-top:1px solid #d9d9d4; position:relative; }
+  .mm-foot .mm-arrow::after { content:""; position:absolute; right:0; top:-5px; border:4.5px solid transparent; border-left:7px solid #d9d9d4; border-right:0; }
+  .mm-table { margin-top:16px; border-top:1px solid #efefec; padding-top:12px; }
+  .mm-table summary { cursor:pointer; font-size:13px; font-weight:700; color:#111; }
+  .mm-not { margin-top:28px; display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:12px 24px; align-items:center; padding:18px 22px; border:1px dashed #cfcfca; border-radius:12px; }
+  .mm-not-list { display:flex; gap:8px; flex-wrap:wrap; }
+  .mm-not-list s { font-size:13px; color:#8a8a8a; padding:5px 12px; border-radius:999px; background:#fff; border:1px solid #e4e4e0; }
+  .mm-mk:hover, .mm-mk:focus, .mm-bar:hover, .mm-bar:focus { z-index:6; }
+  @media (max-width:860px){
+    .mm-not { grid-template-columns:1fr; }
+    .mm { padding:22px 16px 16px !important; }
+    .mm-grid { min-width:620px; }
+    .mm-row { grid-template-columns:140px minmax(0,1fr); }
+    .mm-lab { position:sticky; left:0; z-index:4; background:#fff; padding-right:12px; }
+    .mm-lab span { display:none; }
+    .mm-head .mm-lab span.mm-ax { display:inline; }
+  }
+</style>
+<style>
+  /* Readability fixes: nothing clipped, squeezed, or overlapping at any width */
+  .wp-nav5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+  .wp-journey { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+  .wp-journey .quote, .wp-nav5 .card { overflow-wrap:break-word; }
+  .wp-flow-wrap .flow { flex-wrap:wrap; min-width:0; row-gap:10px; }
+  .wp-flow-wrap .node { white-space:normal; }
+  .tbl .pill { display:table; margin:6px 0 2px; white-space:nowrap; line-height:1.3; vertical-align:middle; }
+  .tbl td { overflow-wrap:break-word; }
+  .feat-k dd, .feat-k dt { overflow-wrap:break-word; }
+  @media (max-width:1100px){ .wp-nav5 { grid-template-columns:repeat(3,minmax(0,1fr)); } .wp-journey { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:720px){ .wp-nav5, .wp-journey { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:480px){ .wp-nav5, .wp-journey { grid-template-columns:1fr; } .wp-flow-wrap .arrow { transform:rotate(90deg); } .wp-flow-wrap .flow { flex-direction:column; align-items:stretch; } .wp-flow-wrap .arrow { align-self:center; } }
+
+  /* Success-metrics tooltip: one floating layer, placed by script so it never clips or leaves the screen */
+  .wp-js .mm-mk .mm-tip, .wp-js .mm-bar .mm-tip { display:none; }
+  .mm-float { position:fixed; z-index:9999; top:0; left:0; box-sizing:border-box; width:max-content; max-width:min(300px, calc(100vw - 24px)); min-width:180px; background:#111; color:#ddd; font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; line-height:1.5; padding:12px 14px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.25); white-space:normal; overflow-wrap:break-word; text-align:left; pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .15s ease, transform .15s ease; }
+  .mm-float.on { opacity:1; transform:none; }
+  .mm-float b { display:block; color:#fff; font-size:13px; margin-bottom:4px; }
+  .mm-float::after { content:""; position:absolute; width:10px; height:10px; background:#111; transform:rotate(45deg); left:var(--ax,50%); margin-left:-5px; }
+  .mm-float[data-side="top"]::after { bottom:-5px; }
+  .mm-float[data-side="bottom"]::after { top:-5px; }
+  .mm-float[data-side="left"]::after, .mm-float[data-side="right"]::after { top:var(--ay,50%); margin-top:-5px; left:auto; margin-left:0; }
+  .mm-float[data-side="left"]::after { right:-5px; }
+  .mm-float[data-side="right"]::after { left:-5px; }
+  @media (prefers-reduced-motion: reduce){ .mm-float { transition:none; } }
+</style>
+<style>
+  /* Final solution screens: same fade-up reveal as the rest of the page, gently staggered within a feature */
+  .wp-shot.rv { transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .feat-media .g2 > .wp-shot:nth-child(2), .feat-media .g2 > div:nth-child(2) .wp-shot, .feat-media .g3 > .wp-shot:nth-child(2) { transition-delay:0.1s; }
+  .feat-media .g3 > .wp-shot:nth-child(3) { transition-delay:0.2s; }
+  .feat-media > .wp-shot + .wp-shot, .feat-media > .wp-shot + .g2 .wp-shot:first-child, .feat-media > .wp-shot + .g3 .wp-shot:first-child { transition-delay:0.08s; }
+</style>
+<style>@media (max-width:900px){ #wp-ds-row { grid-template-columns:1fr !important; } }</style>
+<style>
+  /* Design decisions: the standout moment of each feature */
+  .dd-card { position:relative; margin-top:28px; background:#fff; border:1px solid #E4E1FA; border-left:4px solid #3A2BFF; border-radius:14px; padding:22px 24px 18px; box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 14px 34px rgba(58,43,255,0.07); }
+  .dd-lbl { display:flex; align-items:center; gap:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#3A2BFF; font-weight:600; }
+  .dd-n { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; padding:0 6px; border-radius:6px; background:#3A2BFF; color:#fff; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:0.02em; }
+  .dd-stmt { font-size:clamp(22px, 2.1vw, 28px); font-weight:800; line-height:1.2; letter-spacing:-0.02em; color:#111; margin:14px 0 18px; text-wrap:balance; }
+  .dd-stmt mark { background:linear-gradient(to top, #F5D547 36%, transparent 36%); color:inherit; padding:0 2px; }
+  .dd-rows { display:grid; grid-template-columns:84px minmax(0,1fr); gap:0 16px; margin:0; border-top:1px solid #EEECF8; }
+  .dd-rows dt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#6f6f6f; padding:12px 0 0; }
+  .dd-rows dd { margin:0; font-size:14.5px; line-height:1.55; color:#333; padding:10px 0; }
+  .dd-rows dt:nth-of-type(2), .dd-rows dd:nth-of-type(2) { border-top:1px solid #EEECF8; }
+  .dd-rows dt:nth-of-type(2) { color:#8a6d00; }
+  .dd-index { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:36px; }
+  .dd-i { display:flex; flex-direction:column; gap:10px; padding:18px 18px 16px; background:#fff; border:1px solid #eceae4; border-top:3px solid #3A2BFF; border-radius:12px; color:#111; transition:transform .2s ease, box-shadow .2s ease; }
+  .dd-i:hover, .dd-i:focus-visible { transform:translateY(-2px); box-shadow:0 12px 28px rgba(17,17,17,0.08); }
+  .dd-i b { font-size:16px; line-height:1.3; letter-spacing:-0.01em; }
+  .dd-i .dd-n { align-self:flex-start; }
+  .dd-area { margin-top:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#6f6f6f; }
+  .feat { scroll-margin-top:96px; }
+  .wp-scope { display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:8px 32px; align-items:baseline; }
+  @media (max-width:720px){ .wp-scope { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:1100px){ .dd-index { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:720px){ .dd-index { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:340px){ .dd-index { grid-template-columns:1fr; } }
+  @media (max-width:480px){ .dd-index { gap:10px; } .dd-i { padding:14px 14px 12px; } .dd-i b { font-size:15px; } .dd-rows { grid-template-columns:1fr; } .dd-rows dt { padding-top:12px; } .dd-rows dd { padding-top:4px; } .dd-rows dd:nth-of-type(2) { border-top:none; } .dd-card { padding:20px 18px 16px; } }
+</style>
+<style>
+  /* Simulator screen recording */
+  .wp-video { position:relative; }
+  .wp-video video { display:block; width:100%; height:auto; aspect-ratio:16 / 10; background:#F5F5F1; }
+  .rec-dot { margin-left:auto !important; width:8px; height:8px; border-radius:50%; background:#E5484D; box-shadow:0 0 0 3px rgba(229,72,77,0.18); animation:recPulse 1.6s ease-in-out infinite; }
+  @keyframes recPulse { 50% { opacity:0.35; } }
+  .vid-toggle { position:absolute; right:12px; bottom:12px; font:600 12px/1 'Helvetica Neue',Arial,sans-serif; letter-spacing:0.02em; color:#fff; background:rgba(17,17,17,0.78); border:none; border-radius:999px; padding:8px 14px; cursor:pointer; backdrop-filter:blur(6px); }
+  .vid-toggle:hover { background:#111; }
+  .vid-toggle:focus-visible { outline:2px solid #3A2BFF; outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ .rec-dot { animation:none; } }
+</style>
+<style>
+  /* Full-width feature (Plan): context and decision first, then the recording at a readable size */
+  .feat-wide { display:block; margin-top:88px; }
+  .fw-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px; align-items:end; }
+  .fw-head .dd-card { margin-top:0; }
+  .fw-media { margin-top:32px; }
+  .fw-media .wp-video { max-width:1100px; margin:0 auto; }
+  .fw-media > .cap2 { max-width:1100px; margin-left:auto; margin-right:auto; }
+  .fw-media > .g2 { max-width:1100px; margin-left:auto !important; margin-right:auto !important; }
+  @media (max-width:860px){ .fw-head { grid-template-columns:1fr; gap:20px; } .feat-wide { margin-top:56px; } }
+  /* Scope decision: same card, neutral accent */
+  .dd-scope { border-left-color:#6f6f6f; border-color:#e6e6e2; box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 14px 34px rgba(17,17,17,0.05); max-width:880px; }
+  .dd-scope .dd-lbl { color:#555; }
+  .dd-scope .dd-n { background:#555; }
+  /* Measuring success: tighter rows */
+  .mm-row .mm-lab { padding:9px 16px 9px 0; }
+  .mm-track { min-height:44px; }
+  .mm-not-inline { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:18px 0 28px; }
+  .mm-not-inline .lbl { margin-right:6px; }
+  .mm-not-inline s { font-size:13px; color:#8a8a8a; padding:5px 12px; border-radius:999px; background:#fff; border:1px solid #e4e4e0; }
+</style>
+<style>
+  /* Brief vs. reframe, and the considerations table */
+  .brief-pair { display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); gap:0; align-items:stretch; margin-top:48px; }
+  .brief-card { background:#fff; border:1px solid #e6e4f5; border-radius:12px; padding:32px; }
+  .brief-q { font-size:18px; line-height:1.5; color:#333; margin:0; font-style:italic; }
+  .brief-arrow { display:flex; align-items:center; justify-content:center; font-size:22px; color:#3A2BFF; }
+  .brief-link { white-space:nowrap; font-weight:700; color:#3A2BFF; font-size:13px; margin-left:4px; }
+  .brief-link:hover { text-decoration:underline; }
+  @media (max-width:860px){ .brief-pair { grid-template-columns:1fr; } .brief-arrow { height:40px; } .brief-arrow span { display:inline-block; transform:rotate(90deg); } .brief-card { padding:24px; } }
+</style>
+<style>
+  .cast { display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin-top:24px; }
+  .cast-p { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #e4e4e0; border-radius:999px; padding:5px 14px 5px 5px; font-size:14px; color:#111; }
+  .cast-p b { width:24px; height:24px; border-radius:50%; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; }
+</style>
+<style>
+  .wp-constraints { margin:20px 0 0; font-size:14.5px; line-height:1.6; color:#444; max-width:900px; }
+  .wp-constraints .lbl { display:block; margin-bottom:6px; }
+  .wp-constraints b { color:#111; }
+  @media (max-width:720px){ .wp .chapters { display:none; } }
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" class="wp" style="font-family:'Helvetica Neue',Arial,sans-serif;background:#fff;color:#111;width:100%;min-height:100vh;">
+
+  <!-- NAV -->
+  <div class="nav" style="display:flex;align-items:center;justify-content:space-between;padding:28px 48px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10;">
+    <a href="./Gianna Silva Portfolio.dc.html" style="font-weight:800;font-size:18px;letter-spacing:0.5px;color:#111;">GIANNA SILVA</a>
+    <div class="navlinks" style="display:flex;align-items:center;gap:36px;font-size:14px;font-weight:700;letter-spacing:0.5px;">
+      <a href="./Gianna Silva About.dc.html">ABOUT</a>
+      <a href="./Gianna Silva Portfolio.dc.html#work">WORK</a>
+      <a href="./Gianna Silva Resume.dc.html">RESUME</a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div style="padding:80px 48px 0;">
+    <div class="split" style="align-items:center;">
+      <div>
+        <div class="eb"><span style="width:18px;height:2px;background:#111;display:inline-block;"></span>Product Design Case Study</div>
+        <div class="fadeup" style="font-size:20px;color:#555;font-weight:500;margin-bottom:6px;animation-delay:0.05s;">Method Hackathon · Financial Services</div>
+        <h1 class="h1 fadeup" style="animation-delay:0.12s;">WealthPath</h1>
+        <p class="lead fadeup" style="margin-top:24px;animation-delay:0.2s;">A collaborative platform that turns static wealth reports into decisions families make together.</p>
+        <p class="body fadeup" style="margin-top:16px;max-width:52ch;animation-delay:0.24s;">I designed it on my own in one hackathon week, from reframing the brief and scoring six directions down to three, through to a working Figma Make prototype.</p>
+        <div class="fadeup" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;animation-delay:0.28s;">
+          <a href="https://www.figma.com/make/TnQiWOc7p1e2t1erJs7i9S/WealthPath-interactive-prototype?fullscreen=1&amp;t=m1ArnQhcjKxxMYUZ-1&amp;code-node-id=0-6" target="_blank" style="font-size:14px;font-weight:700;letter-spacing:0.5px;padding:12px 24px;border-radius:999px;color:#fff;background:#111;">View Prototype ↗</a>
+          <a href="#solution" style="font-size:14px;font-weight:700;letter-spacing:0.5px;border:1px solid #111;padding:12px 24px;border-radius:999px;color:#111;">See final design ↓</a>
+        </div>
+      </div>
+      <div class="fadeup" style="animation-delay:0.2s;">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>WealthPath · Home</span></div><img src="uploads/wealthpath/home-top.jpg" alt="WealthPath home screen: Good morning, Maya, with the next step to run a first scenario and the portfolio overview"></div>
+      </div>
+    </div>
+
+    <div class="g4" style="margin-top:64px;padding-top:24px;border-top:1px solid #eee;">
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:0.6s;">Role</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:0.7s;">Lead Product Designer</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:0.8s;">Team</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:0.9s;">Solo project</span><span class="meta-up" style="display:block;font-size:14px;color:#555;margin-top:2px;animation-delay:0.95s;">Heirloom Labs</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:1s;">Duration</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:1.1s;">1 week</span></div>
+      <div style="font-size:13px;color:#6f6f6f;"><span class="meta-up" style="animation-delay:1.2s;">Context</span><span class="meta-up" style="font-size:15px;color:#111;font-weight:700;margin-top:4px;animation-delay:1.3s;">Wealth management, fintech</span></div>
+    </div>
+
+    <div class="g4" style="margin-top:56px;">
+      <div class="stat"><div class="v">$84T</div><div class="t">or more expected to pass to heirs in the coming decades</div></div>
+      <div class="stat"><div class="v">Solo</div><div class="t">strategy, design, writing, and prototype in one week</div></div>
+      <div class="stat"><div class="v">6 → 3</div><div class="t">solution directions scored, three chosen to build first</div></div>
+      <a class="stat" href="#solution" style="color:inherit;"><div class="v">5</div><div class="t">design decisions behind a working Figma Make prototype</div></a>
+    </div>
+
+    <nav aria-label="Case study sections" class="chapters" style="margin-top:64px;padding:24px 0 48px;">
+      <a href="#overview">01 Problem</a><a href="#research">02 Research</a><a href="#strategy">03 Strategy</a><a href="#iterations">04 Process</a><a href="#solution">05 Final design</a><a href="#system">06 Design system</a><a href="#measure">07 Measuring success</a><a href="#reflection">08 Reflection</a>
+    </nav>
+  </div>
+
+  <!-- ============ 01 PROBLEM ============ -->
+  <div class="sec" id="overview">
+    <div class="eb rv"><span class="n">01</span>Problem</div>
+    <h2 class="h2 rv">The $84 trillion handover is a retention problem.</h2>
+    <div class="split" style="margin-top:36px;">
+      <div>
+        <p style="font-size:24px;font-weight:800;line-height:1.3;margin:0 0 24px;">Wealth firms risk losing <span style="background:linear-gradient(to top,#E9E7FF 40%,transparent 40%);">a whole generation of clients</span>.</p>
+        <p class="body" style="margin-bottom:16px;">Millennial and Gen Z inheritors expect transparency, personalization, and digital tools. Firms still lean on quarterly reports, PDFs, and scheduled meetings, and many heirs barely know their family's advisor.</p>
+        <p class="body">A better-looking dashboard is not the same as better understanding. So I reframed the brief: turn reporting into an ongoing decision-making relationship between an inheritor, their advisor, and their family.</p>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:10px;">Three people, three different problems</div>
+        <div class="card" style="border-left:4px solid #3A2BFF;margin-bottom:12px;"><b style="display:block;font-size:16px;margin-bottom:4px;">Inheritor</b><span style="font-size:14px;color:#555;line-height:1.5;">Gets complex data with no link to their own goals. Doesn't know how to judge risk or what to ask.</span></div>
+        <div class="card" style="border-left:4px solid #F5D547;margin-bottom:12px;"><b style="display:block;font-size:16px;margin-bottom:4px;">Advisor</b><span style="font-size:14px;color:#555;line-height:1.5;">Must earn trust with the next generation on their own, separate from the parents, and explain complex ideas plainly.</span></div>
+        <div class="card" style="border-left:4px solid #111;"><b style="display:block;font-size:16px;margin-bottom:4px;">Family</b><span style="font-size:14px;color:#555;line-height:1.5;">Wants to prepare heirs and share values, while protecting private information.</span></div>
+      </div>
+    </div>
+
+    <div class="brief-pair">
+      <div class="brief-card rv">
+        <div class="lbl" style="margin-bottom:10px;">The brief</div>
+        <p class="brief-q">"How might we design a collaborative portfolio experience that transforms static quarterly wealth reports into interactive, multi-generational decision journeys to retain inheriting clients?"</p>
+        <div class="cap2" style="margin-top:14px;">Method Hackathon, Financial Services prompt</div>
+      </div>
+      <div class="brief-arrow" aria-hidden="true"><span>→</span></div>
+      <div class="rv" style="background:#111;color:#fff;border-radius:12px;padding:32px;">
+        <div class="lbl" style="color:#F5D547;margin-bottom:10px;">My reframe</div>
+        <p style="font-size:22px;font-weight:700;line-height:1.4;margin:0;">How might we help young inheritors understand their family's wealth, connect it to their own goals, and build a relationship with the advisor, without exposing what they don't want to share?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 02 RESEARCH ============ -->
+  <div class="sec" id="research">
+    <div class="eb rv"><span class="n">02</span>Research</div>
+    <h2 class="h2 rv">With no users to interview, I took the brief apart.</h2>
+    <p class="lead">A one-week hackathon didn't give me access to inheritors or advisors. I worked from the brief itself, and treated what came out as hypotheses to test later.</p>
+
+    <h3 class="h3">The brief's four considerations, and where each one landed</h3>
+    <p class="h3sub">The prompt came with four questions to design for. Each one maps to a part of the final product.</p>
+    <div class="card scrollx" style="padding:8px 24px;margin-top:20px;">
+      <table class="tbl">
+        <thead><tr><th style="width:22%;">Consideration</th><th style="width:36%;">What the brief asked</th><th>How WealthPath answers it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Different perspectives</b></td><td style="color:#666;">How do the needs and expectations of advisors, existing clients, and inheritors differ?</td><td>The inheritor, their parent, and the advisor each get their own view of the same plan. <a class="brief-link" href="#d5">Sharing →</a></td></tr>
+          <tr><td><b>Financial understanding</b></td><td style="color:#666;">Make allocation, risk, and returns understandable without oversimplifying.</td><td>15-second explanations at a Beginner or Detailed level, with the full detail one tap away. <a class="brief-link" href="#d2">Home →</a></td></tr>
+          <tr><td><b>Decision making</b></td><td style="color:#666;">Explore goals and outcomes while understanding the uncertainty in projections.</td><td>A goal simulator that shows odds and ranges, with a stress test. <a class="brief-link" href="#d3">Plan →</a></td></tr>
+          <tr><td style="border-bottom:none;"><b>Trust and privacy</b></td><td style="color:#666;border-bottom:none;">Transparency, sensitive information, and access permissions.</td><td style="border-bottom:none;">Fees on the first screen, and sharing that is private by default, per person and per type of data. <a class="brief-link" href="#d5">Sharing →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="wp-constraints"><span class="lbl">Also designed around</span><b>Inheritance isn't access:</b> being family doesn't mean seeing someone else's finances. <b>No real data:</b> every figure in the prototype is illustrative and labeled that way.</p>
+  </div>
+
+  <!-- ============ INSIGHTS ============ -->
+  <div class="sec dark" id="insights">
+    <div class="eb rv">Research · Key Insights</div>
+    <h2 class="h2 rv">Three insights shaped everything I built.</h2>
+    <div class="g3" style="margin-top:44px;">
+      <div class="rv" style="border-top:2px solid #F5D547;padding-top:22px;"><div class="mono" style="color:#F5D547;font-size:13px;">Insight 01</div><div style="font-size:21px;font-weight:800;margin:12px 0 10px;line-height:1.3;">Inheritors disengage because the information feels built for experts.</div><p class="body" style="font-size:15px;"><b style="color:#fff;">Opportunity:</b> make wealth understandable, with explanations at the level they choose.</p></div>
+      <div class="rv" style="border-top:2px solid #8E86FF;padding-top:22px;"><div class="mono" style="color:#8E86FF;font-size:13px;">Insight 02</div><div style="font-size:21px;font-weight:800;margin:12px 0 10px;line-height:1.3;">Numbers only matter once they're tied to a real goal.</div><p class="body" style="font-size:15px;"><b style="color:#fff;">Opportunity:</b> make wealth personal, with goals and trade-offs.</p></div>
+      <div class="rv" style="border-top:2px solid #fff;padding-top:22px;"><div class="mono" style="color:#fff;font-size:13px;">Insight 03</div><div style="font-size:21px;font-weight:800;margin:12px 0 10px;line-height:1.3;">Trust has to be rebuilt with each generation, in private.</div><p class="body" style="font-size:15px;"><b style="color:#fff;">Opportunity:</b> make wealth collaborative, on the inheritor's terms.</p></div>
+    </div>
+  </div>
+
+  <!-- ============ 03 STRATEGY ============ -->
+  <div class="sec tint" id="strategy">
+    <div class="eb rv"><span class="n">03</span>Strategy</div>
+    <h2 class="h2 rv">Six directions, three to build first.</h2>
+    <div class="split" style="margin-top:32px;">
+      <div>
+        <div class="lbl" style="margin-bottom:12px;">Product vision</div>
+        <p style="font-size:22px;font-weight:700;line-height:1.4;margin:0;">WealthPath helps inheritors understand their portfolio, connect it to their goals, explore possible futures, and plan with their advisor and family when they're ready.</p>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:12px;">The line I held</div>
+        <div style="background:#111;color:#fff;border-radius:10px;padding:24px;"><p style="font-size:19px;font-weight:700;line-height:1.4;margin:0;">The platform supports decisions. It does not make them for the client.</p></div>
+      </div>
+    </div>
+
+    <div class="card scrollx" style="padding:8px 24px;margin-top:48px;">
+      <table class="tbl">
+        <thead><tr><th style="width:34%;">Concept</th><th>Client value</th><th>Retention</th><th>Feasibility</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Interactive Wealth Dashboard</b> <span class="pill" style="font-size:11px;padding:3px 9px;background:#F5D547;border-color:#F5D547;">Build first</span></td><td><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:60%;background:#8E86FF;"></i></div><span class="cap2">Medium</span></td><td><div class="bar"><i style="width:80%;background:#111;"></i></div><span class="cap2">High–medium</span></td></tr>
+          <tr class="hl"><td><b>Life Goals Simulator</b> <span class="pill" style="font-size:11px;padding:3px 9px;background:#F5D547;border-color:#F5D547;">Build first</span></td><td><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:100%;background:#8E86FF;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:60%;background:#111;"></i></div><span class="cap2">Medium</span></td></tr>
+          <tr class="hl"><td><b>Collaborative Advisor Workspace</b> <span class="pill" style="font-size:11px;padding:3px 9px;background:#F5D547;border-color:#F5D547;">Build first</span></td><td><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:100%;background:#8E86FF;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:60%;background:#111;"></i></div><span class="cap2">Medium</span></td></tr>
+          <tr><td><b>Family Wealth Journey</b></td><td><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:100%;background:#8E86FF;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:60%;background:#111;"></i></div><span class="cap2">Medium</span></td></tr>
+          <tr><td><b>Personalized Financial Learning</b></td><td><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td><div class="bar"><i style="width:80%;background:#8E86FF;"></i></div><span class="cap2">Medium–high</span></td><td><div class="bar"><i style="width:100%;background:#111;"></i></div><span class="cap2">High</span></td></tr>
+          <tr><td style="border-bottom:none;"><b>What-If Decision Lab</b></td><td style="border-bottom:none;"><div class="bar"><i style="width:100%;background:#F5D547;"></i></div><span class="cap2">High</span></td><td style="border-bottom:none;"><div class="bar"><i style="width:100%;background:#8E86FF;"></i></div><span class="cap2">High</span></td><td style="border-bottom:none;"><div class="bar"><i style="width:40%;background:#111;"></i></div><span class="cap2">Medium–low</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:48px;">
+      <div>
+        <h3 class="h3" style="margin-top:0;">Why these three</h3>
+        <p class="body" style="margin-bottom:14px;">Every direction scored high on client value, so value alone couldn't decide. The three I picked each covered a different opportunity: the dashboard for understanding, the simulator for personal relevance, and the advisor workspace for the relationship.</p>
+        <p class="body">The What-If Decision Lab was the hardest to build well, and a simulation that hides fees, taxes, or inflation can mislead. I folded a smaller, safer version of it into the goal simulator instead.</p>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:10px;">Scope for version one</div>
+        <div style="background:#111;color:#fff;border-radius:12px;padding:22px;margin-bottom:12px;"><div style="color:#F5D547;font-weight:800;margin-bottom:8px;">Build now</div><div style="font-size:14px;line-height:1.7;color:#ddd;">Portfolio overview: holdings, allocation, fees, risk<br>Goal tool with hypothetical assumptions<br>Saved questions, shared scenarios, next steps</div></div>
+        <div class="card"><div style="font-weight:800;margin-bottom:6px;">Not in version one</div><div style="font-size:13.5px;color:#555;line-height:1.6;">Guaranteed-return projections · Automatic family sharing · Unsupervised AI advice</div></div>
+      </div>
+    </div>
+
+    <h3 class="h3">First-time flow</h3>
+    <p class="h3sub">Three short steps before the first number, so Maya sets the pace and the privacy.</p>
+    <div class="wp-flow-wrap"><div class="flow">
+      <div class="node">Invite<small>From a parent &amp; the advisor</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node">Welcome<small>What WealthPath is</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node">1 · Goals<small>Pick up to three</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node">2 · Pace<small>How much we explain</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node">3 · Sharing<small>Off by default</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node key">Home</div>
+    </div></div>
+  </div>
+
+  <!-- ============ 04 PROCESS ============ -->
+  <div class="sec" id="iterations">
+    <div class="eb rv"><span class="n">04</span>Process</div>
+    <h2 class="h2 rv">Three screens first, then a whole product.</h2>
+    <p class="lead">I started with low-fidelity layouts of the three core screens to settle the structure before any visual design.</p>
+    <div class="g3" style="margin-top:36px;">
+      <div><div class="wf"><div style="font-weight:800;margin-bottom:12px;">1. Portfolio home</div><div class="g"></div><div style="display:flex;gap:14px;align-items:center;margin:10px 0;"><div style="width:72px;height:72px;border-radius:50%;border:14px solid #9aa0a6;flex-shrink:0;"></div><div style="flex:1;"><div class="g"></div><div class="g"></div><div class="g"></div></div></div><div class="l">Allocation, fees, risk</div><div class="g" style="height:30px;"></div><div class="l">Goal progress bars</div></div></div>
+      <div><div class="wf"><div style="font-weight:800;margin-bottom:12px;">2. Goal simulator</div><div class="g"></div><div class="g"></div><div class="l">Assumption sliders</div><svg viewBox="0 0 200 80" style="width:100%;height:auto;border:1px solid #bbb;" aria-hidden="true"><path d="M0 75 L200 10 L200 50 Z" fill="#ddd"/><path d="M0 75 L200 30" stroke="#666" stroke-width="2" fill="none"/></svg><div style="background:#9aa0a6;color:#fff;border-radius:6px;text-align:center;padding:8px;font-size:12.5px;margin-top:10px;">Share with advisor</div></div></div>
+      <div><div class="wf"><div style="font-weight:800;margin-bottom:12px;">3. Advisor workspace</div><div class="l" style="margin-top:0;">My questions</div><div class="g"></div><div class="g"></div><div class="l">Meeting agenda</div><div class="g" style="height:40px;"></div><div class="l">Agreed next steps</div><div class="g"></div><div class="g"></div></div></div>
+    </div>
+
+    <h3 class="h3">From pitch deck to working prototype</h3>
+    <p class="h3sub">My first high-fidelity screens went into the pitch deck. Building the interactive prototype pushed them further.</p>
+    <div class="card scrollx" style="padding:8px 24px;">
+      <table class="tbl">
+        <thead><tr><th style="width:18%;">Area</th><th style="width:36%;">Deck version</th><th>Final prototype</th></tr></thead>
+        <tbody>
+          <tr><td><b>Explanations</b></td><td style="color:#666;">One "Explain this in 15 seconds" link</td><td>Every dotted term opens a drawer, with a Beginner or Detailed level</td></tr>
+          <tr><td><b>Privacy</b></td><td style="color:#666;">A "Private view" chip on the home screen</td><td>A full Sharing center: per person, per type of data, with a live preview and an activity log</td></tr>
+          <tr><td style="border-bottom:none;"><b>Simulator</b></td><td style="color:#666;border-bottom:none;">Three sliders, a stress test, three outcomes</td><td style="border-bottom:none;">Adds market outlook, a recovery note after a drop, "what changes your odds most," and a text summary of the chart</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dd-card dd-scope rv" style="margin-top:48px;">
+      <div class="dd-lbl"><span class="dd-n">→</span>Scope decision</div>
+      <p class="dd-stmt">Move family permissions into the MVP.</p>
+      <dl class="dd-rows"><dt>Why</dt><dd>I had scoped them for later, but privacy came up in every scenario I worked through. A simple working version was better than a promise on a slide.</dd><dt>Trade-off</dt><dd>Less build time for the rest of the MVP in a one-week schedule.</dd></dl>
+    </div>
+  </div>
+
+  <!-- ============ 05 FINAL DESIGN ============ -->
+  <div class="sec tint" id="solution">
+    <div class="eb rv"><span class="n">05</span>Final Design</div>
+    <h2 class="h2 rv">The final experience.</h2>
+    <p class="lead">Five areas from the working Figma Make prototype, each built around one design decision. All figures are illustrative.</p>
+    <div class="cast" aria-label="People in the prototype">
+      <span class="lbl" style="margin-right:4px;">Meet the people</span>
+      <span class="cast-p"><b style="background:#3A2BFF;">M</b>Maya, the inheritor</span>
+      <span class="cast-p"><b style="background:#F5D547;color:#111;">R</b>Robert, her parent</span>
+      <span class="cast-p"><b style="background:#111;">D</b>Dana, the family's advisor</span>
+    </div>
+    <div class="dd-index" role="list" aria-label="Five design decisions">
+      <a class="dd-i rv" role="listitem" href="#d1"><span class="dd-n">01</span><b>Pace changes the words, never the features.</b><span class="dd-area">Onboarding</span></a>
+      <a class="dd-i rv" role="listitem" href="#d2"><span class="dd-n">02</span><b>Show the fees on the first screen.</b><span class="dd-area">Home</span></a>
+      <a class="dd-i rv" role="listitem" href="#d3"><span class="dd-n">03</span><b>Show odds, not a promise.</b><span class="dd-area">Plan</span></a>
+      <a class="dd-i rv" role="listitem" href="#d4"><span class="dd-n">04</span><b>Turn the scenario into the agenda.</b><span class="dd-area">Dana</span></a>
+      <a class="dd-i rv" role="listitem" href="#d5"><span class="dd-n">05</span><b>Private by default.</b><span class="dd-area">Sharing</span></a>
+    </div>
+
+
+    <!-- Onboarding -->
+    <div id="d1" class="feat">
+      <div class="feat-media"><div class="browser rv wp-shot"><div class="browser-bar"><i></i><i></i><i></i><span>Welcome</span></div><img src="uploads/wealthpath/onb-welcome.jpg" alt="WealthPath welcome screen: Understand your family's money, at your own pace, with who invited you and what happens next" loading="lazy"></div>
+        <div class="g3" style="margin-top:14px;gap:12px;">
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/onb-goals.jpg" alt="Onboarding step 1: What matters most to you? with goal cards" loading="lazy"></div>
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/onb-pace.jpg" alt="Onboarding step 2: How comfortable are you with investing?" loading="lazy"></div>
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/onb-sharing.jpg" alt="Onboarding step 3: What would you like to share with family? All toggles off" loading="lazy"></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl" style="color:#3A2BFF;">01 · Onboarding</div>
+        <div style="font-size:26px;font-weight:800;margin:8px 0 10px;">A welcome that starts with control</div>
+        <p class="body">Before Maya sees a single number, the app tells her who invited her and that they can only see what she chooses to share. Three short steps (goals, pace, sharing) shape everything after.</p>
+        <div class="dd-card rv">
+          <div class="dd-lbl"><span class="dd-n">01</span>Design decision</div>
+          <p class="dd-stmt">Pace changes the <mark>words</mark>, never the <mark>features</mark>.</p>
+          <dl class="dd-rows"><dt>Why</dt><dd>Beginners get more explanation, but nothing is locked away, so no one feels shut out of their own money.</dd><dt>Trade-off</dt><dd>Hiding advanced tools would have made first use simpler. I chose a slightly fuller screen over making anyone feel locked out.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home -->
+    <div id="d2" class="feat flip">
+      <div class="feat-media"><div class="browser rv wp-shot"><div class="browser-bar"><i></i><i></i><i></i><span>Home · What I have</span></div><img src="uploads/wealthpath/home-have.jpg" alt="Home: portfolio total $1.1M explained in a sentence, an interactive donut chart, and fees shown up front" loading="lazy"></div>
+        <div class="g2" style="margin-top:14px;gap:14px;">
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/home-goals.jpg" alt="Home: What I'm working toward, with goal cards for Buy a home 18%, Start a business 35%, Retire early 72%" loading="lazy"></div>
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/explainer.jpg" alt="Explainer drawer for Asset allocation with a 15 second explanation and Beginner or Detailed levels" loading="lazy"></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl" style="color:#3A2BFF;">02 · Home</div>
+        <div style="font-size:26px;font-weight:800;margin:8px 0 10px;">Home answers "what do I have?" in a sentence</div>
+        <p class="body">The portfolio leads with words, and the donut chart backs them up. Dotted terms like "asset allocation" open a 15-second explanation, at a Beginner or Detailed level.</p>
+        <div class="dd-card rv">
+          <div class="dd-lbl"><span class="dd-n">02</span>Design decision</div>
+          <p class="dd-stmt">Show the <mark>fees</mark> on the first screen.</p>
+          <dl class="dd-rows"><dt>Why</dt><dd>Hidden costs erode trust fastest, so "0.8% a year, about $8,800" sits right next to the portfolio total.</dd><dt>Trade-off</dt><dd>The portfolio looks less flattering at first glance. I accepted that.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan -->
+    <div id="d3" class="feat feat-wide">
+      <div class="fw-head">
+        <div>
+          <div class="lbl" style="color:#3A2BFF;">03 · Plan</div>
+          <div style="font-size:26px;font-weight:800;margin:8px 0 10px;">Goal simulator</div>
+          <p class="body">"In 7 of 10 simulated markets, you reach $250,000 within 8 years." Maya can adjust saving and timing, turn on a 25% drop in year one, and try the change that helps her odds most.</p>
+        </div>
+        <div class="dd-card rv">
+          <div class="dd-lbl"><span class="dd-n">03</span>Design decision</div>
+          <p class="dd-stmt">Show <mark>odds</mark>, not a promise.</p>
+          <dl class="dd-rows"><dt>Why</dt><dd>A range is honest about risk, and it keeps the tool on the education side of the advice line.</dd><dt>Trade-off</dt><dd>It's less satisfying than a single projected number.</dd></dl>
+        </div>
+      </div>
+      <div class="feat-media fw-media"><div class="browser rv wp-shot wp-video"><div class="browser-bar"><i></i><i></i><i></i><span>Plan · live prototype</span><span class="rec-dot" aria-hidden="true"></span></div><video class="wp-demo" src="uploads/wealthpath/sim-demo.mp4" poster="uploads/wealthpath/sim-poster.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the goal simulator: Maya raises her monthly saving and her odds rise, turns on the stress test, scrubs the projection chart year by year, then tries the change that helps most."></video><button class="vid-toggle" type="button" aria-label="Pause the recording">Pause</button></div>
+        <div class="cap2">A 20-second recording from the working prototype: raise monthly saving, turn on the stress test, scrub the chart, then try the change that helps most.</div>
+        <div class="g2" style="margin-top:14px;gap:14px;">
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/plan-stress.jpg" alt="Projection chart with the stress test on: a 25% market drop in year one and the recovery afterwards" loading="lazy"></div>
+          <div class="browser rv wp-shot"><img src="uploads/wealthpath/plan-sensitivity.jpg" alt="Weaker, Typical, and Stronger outcomes and What changes your odds most, with Try it buttons" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dana -->
+    <div id="d4" class="feat flip">
+      <div class="feat-media"><div class="browser rv wp-shot"><div class="browser-bar"><i></i><i></i><i></i><span>Dana</span></div><img src="uploads/wealthpath/dana-agenda.jpg" alt="Dana workspace: Plan the conversation, with My questions, Meeting agenda with a shared scenario, and Agreed next steps" loading="lazy"></div></div>
+      <div>
+        <div class="lbl" style="color:#3A2BFF;">04 · Dana</div>
+        <div style="font-size:26px;font-weight:800;margin:8px 0 10px;">Advisor workspace</div>
+        <p class="body">Three columns follow a meeting's life: questions before, agenda during, next steps after. When Maya shares a scenario from Plan, it lands on the agenda with a pinned comment.</p>
+        <div class="dd-card rv">
+          <div class="dd-lbl"><span class="dd-n">04</span>Design decision</div>
+          <p class="dd-stmt">Turn the scenario into the <mark>agenda</mark>.</p>
+          <dl class="dd-rows"><dt>Why</dt><dd>Maya arrives at her meeting with a concrete question instead of a vague worry, and Dana can prepare for it.</dd><dt>Trade-off</dt><dd>Maya saves the scenario and adds a note before sharing. One more step, but it keeps sharing deliberate.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sharing -->
+    <div id="d5" class="feat">
+      <div class="feat-media"><div class="browser rv wp-shot"><div class="browser-bar"><i></i><i></i><i></i><span>Sharing</span></div><img src="uploads/wealthpath/sharing.jpg" alt="Sharing center: You decide who sees what, with per-person controls for goals, allocation, and balances and a live preview of what Robert sees" loading="lazy"></div>
+        <div class="g2" style="margin-top:14px;gap:14px;">
+          <div><div class="browser rv wp-shot"><img src="uploads/wealthpath/robert-view.jpg" alt="Robert's view as the parent: Your legacy, made clearer, showing only what Maya shares" loading="lazy"></div><div class="cap2">Robert, the parent: "Your legacy, made clearer."</div></div>
+          <div><div class="browser rv wp-shot"><img src="uploads/wealthpath/dana-view.jpg" alt="Dana's view as the advisor: Maya is leaning in, with a question that needs a response" loading="lazy"></div><div class="cap2">Dana, the advisor: "Maya is leaning in."</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl" style="color:#3A2BFF;">05 · Sharing</div>
+        <div style="font-size:26px;font-weight:800;margin:8px 0 10px;">You decide who sees what</div>
+        <p class="body">Sharing is set per person and per type of data, with levels like "Titles only" or "Shows a range." A role switch shows the same plan as Maya, Robert, or Dana.</p>
+        <div class="dd-card rv">
+          <div class="dd-lbl"><span class="dd-n">05</span>Design decision</div>
+          <p class="dd-stmt"><mark>Private</mark> by default.</p>
+          <dl class="dd-rows"><dt>Why</dt><dd>Inheritance isn't access. Maya chooses per person and per type of data, and sees exactly what Robert sees.</dd><dt>Trade-off</dt><dd>Opting in adds a step to onboarding. A single surprise share would cost more trust than the step does.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:72px;">
+      <a href="https://www.figma.com/make/TnQiWOc7p1e2t1erJs7i9S/WealthPath-interactive-prototype?fullscreen=1&amp;t=m1ArnQhcjKxxMYUZ-1&amp;code-node-id=0-6" target="_blank" style="font-size:14px;font-weight:700;letter-spacing:0.5px;border:1px solid #111;padding:12px 24px;border-radius:999px;color:#111;background:#fff;">Try this prototype ↗</a>
+    </div>
+  </div>
+
+  <!-- ============ 06 DESIGN SYSTEM ============ -->
+  <div class="sec" id="system">
+    <div class="eb rv"><span class="n">06</span>Design System &amp; Accessibility</div>
+    <h2 class="h2 rv">Calm enough for money, warm enough for family.</h2>
+    <div class="card" style="background:#F5F5F1;border:none;margin-top:32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;" id="wp-ds-row">
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;">
+          <div class="sw"><div style="background:#0D0D0F;"></div><div><b>Ink</b></div></div>
+          <div class="sw"><div style="background:#3A2BFF;"></div><div><b>Indigo</b></div></div>
+          <div class="sw"><div style="background:#F5D547;"></div><div><b>Yellow</b></div></div>
+          <div class="sw"><div style="background:#E9E7FF;"></div><div><b>Tint</b></div></div>
+          <div class="sw"><div style="background:#DDE9E3;"></div><div><b>Sage</b></div></div>
+          <div class="sw"><div style="background:#F5F5F1;"></div><div><b>Canvas</b></div></div>
+        </div>
+        <div class="cap2">Indigo carries data and progress. Yellow marks the one action that matters next.</div>
+      </div>
+      <div>
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.045em;line-height:1.05;">Good morning, Maya.</div>
+        <div class="cap2">Inter, with big, tight headlines that speak like a person.</div>
+      </div>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:12px;background:#F5D547;border-radius:999px;padding:8px 8px 8px 20px;font-weight:800;font-size:14px;">Explore your home goal <span style="width:30px;height:30px;border-radius:50%;background:#0D0D0F;color:#fff;display:inline-flex;align-items:center;justify-content:center;" aria-hidden="true">→</span></div>
+        <div class="cap2">Pill buttons, status chips, and 28px rounded cards repeat across every area.</div>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:28px;">
+      <div>
+        <div class="row"><b>Charts you don't have to see</b><span>Every chart has a text summary, and the projection announces values as you scrub it.</span></div>
+        <div class="row"><b>Keyboard first</b><span>Arrow keys move through the chart. Drawers trap focus and close with Escape.</span></div>
+      </div>
+      <div>
+        <div class="row"><b>Plain language</b><span>Short sentences and dotted terms with definitions, in the user's chosen level of detail.</span></div>
+        <div class="row"><b>Honest labels</b><span>"Illustrative figures" and "Projections are estimates, not guarantees" appear wherever numbers do.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 07 MEASURING SUCCESS ============ -->
+  <div class="sec tint" id="measure">
+    <div class="eb rv"><span class="n">07</span>Measuring Success</div>
+    <h2 class="h2 rv">How I'd measure success.</h2>
+    <p class="lead">I didn't measure outcomes during the hackathon. These are the metrics a pilot would be judged on, each aimed at understanding or trust.</p>
+    <div class="mm-not-inline"><span class="lbl">Not counted as success</span><s>Clicks</s><s>Time in app</s><s>Session length</s></div>
+    <div class="card mm" style="padding:28px 28px 20px;">
+      <div class="mm-legend" aria-label="Legend">
+        <span><span class="mm-key c"><i></i></span>Client-reported</span>
+        <span><span class="mm-key s"><i></i></span>Observed behavior</span>
+        <span><span class="mm-key bar"></span>System logs</span>
+      </div>
+      <div class="scrollx">
+        <div class="mm-grid" role="group" aria-label="Proposed success metrics plotted by when each is measured">
+          <div class="mm-row mm-head"><div class="mm-lab"><span class="mm-ax">Objective</span></div><div class="mm-track"><span>After first use</span><span>After each meeting</span><span>Quarter over quarter</span><span>Year over year</span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Improve understanding</b><span>Understanding of allocation, risk, and fees</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-link" style="grid-column:1 / 4;"></span><span class="mm-mk c" style="grid-column:1;" tabindex="0" aria-label="Client-reported · after first use. Baseline: how well Maya understands allocation, risk, and fees after onboarding."><i></i><span class="mm-tip"><b>Client-reported · after first use</b>Baseline: how well Maya understands allocation, risk, and fees after onboarding.</span></span><span class="mm-mk c" style="grid-column:3;" tabindex="0" aria-label="Client-reported · quarter over quarter. The same question asked again, to see understanding grow."><i></i><span class="mm-tip"><b>Client-reported · quarter over quarter</b>The same question asked again, to see understanding grow.</span></span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Support informed decisions</b><span>Confidence explaining options and trade-offs</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-mk c" style="grid-column:2;" tabindex="0" aria-label="Client-reported · after each meeting. Can the client explain the options and trade-offs they discussed?"><i></i><span class="mm-tip"><b>Client-reported · after each meeting</b>Can the client explain the options and trade-offs they discussed?</span></span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Better advisor relationships</b><span>Preparedness, follow-through, satisfaction</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-mk c" style="grid-column:2;justify-self:center;margin-left:-26px;" tabindex="0" aria-label="Client-reported · after each meeting. Satisfaction with the meeting."><i></i><span class="mm-tip"><b>Client-reported · after each meeting</b>Satisfaction with the meeting.</span></span><span class="mm-mk s" style="grid-column:2;justify-self:center;margin-left:26px;" tabindex="0" aria-label="Observed · after each meeting. Questions prepared beforehand, next steps completed afterwards."><i></i><span class="mm-tip"><b>Observed · after each meeting</b>Questions prepared beforehand, next steps completed afterwards.</span></span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Build trust</b><span>Transparency and confidence in the advisor</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-mk c" style="grid-column:3;" tabindex="0" aria-label="Client-reported · quarter over quarter. Perceived transparency and confidence in the advisor, tracked over time."><i></i><span class="mm-tip"><b>Client-reported · quarter over quarter</b>Perceived transparency and confidence in the advisor, tracked over time.</span></span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Generational continuity</b><span>Inheritors with an active firm relationship</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-mk s" style="grid-column:4;" tabindex="0" aria-label="Observed · year over year. Share of inheritors with an active relationship, compared against a baseline."><i></i><span class="mm-tip"><b>Observed · year over year</b>Share of inheritors with an active relationship, compared against a baseline.</span></span></div></div>
+          <div class="mm-row"><div class="mm-lab"><b>Protect privacy</b><span>Access-control incidents, inappropriate sharing</span></div><div class="mm-track"><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-g"></span><span class="mm-bar" style="grid-column:1 / 5;" tabindex="0" aria-label="System logs, always on. Access-control incidents and inappropriate sharing events, monitored continuously. The goal is zero."><span class="mm-bar-l">Always on · goal is zero</span><span class="mm-tip"><b>System logs · always on</b>Access-control incidents and inappropriate sharing events, monitored from day one.</span></span></div></div>
+          <div class="mm-row mm-foot"><div class="mm-lab"></div><div class="mm-arrow"><span>Fast signal</span><span>Long-term proof</span></div></div>
+        </div>
+      </div>
+      <details class="mm-table"><summary>View as table</summary><div class="scrollx" style="margin-top:8px;">
+    
+      <table class="tbl">
+        <thead><tr><th style="width:34%;">Objective</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><td><b>Improve understanding</b></td><td>Client-reported understanding of allocation, risk, and fees</td></tr>
+          <tr><td><b>Support informed decisions</b></td><td>Confidence explaining options and trade-offs</td></tr>
+          <tr><td><b>Better advisor relationships</b></td><td>Meeting preparedness, follow-through, and satisfaction</td></tr>
+          <tr><td><b>Generational continuity</b></td><td>Share of inheritors who build an active relationship with the firm</td></tr>
+          <tr><td><b>Build trust</b></td><td>Client-reported transparency and confidence in the advisor</td></tr>
+          <tr><td style="border-bottom:none;"><b>Protect privacy</b></td><td style="border-bottom:none;">Access-control incidents and inappropriate sharing events</td></tr>
+        </tbody>
+      </table>
+          </div></details>
+    </div>
+    <p class="cap2">Hover or tab to a mark for details. When each metric is measured is my proposal for a pilot. <span class="tag-a">Assumption</span></p>
+
+  </div>
+
+  <!-- ============ 08 REFLECTION ============ -->
+  <div class="sec dark" id="reflection">
+    <div class="eb rv"><span class="n">08</span>Reflection</div>
+    <h2 class="h2 rv" style="max-width:24ch;">Designing for trust meant designing what not to do.</h2>
+    <p class="body" style="margin-top:20px;max-width:64ch;">In one week I delivered a strategic design breakdown, a pitch deck, and an interactive prototype with onboarding, five working areas, and three role views.</p>
+    <div class="split" style="margin-top:36px;">
+      <div>
+        <div class="lbl" style="margin-bottom:8px;">What I learned</div>
+        <p class="body" style="margin-bottom:16px;">Separating "a nicer dashboard" from "better understanding" on day one saved me from a week of polishing the wrong thing.</p>
+        <p class="body" style="margin-bottom:16px;">In finance, honesty is a design material. Most of my decisions made the product look less impressive at first glance, and I think they're the reasons someone would trust it.</p>
+        <p class="body">Privacy can't be a later feature in a family product. I moved permissions into the MVP once I saw how many decisions depended on them.</p>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:8px;">What I'd do next</div>
+        <div style="border-top:1px solid #333;padding:18px 0;"><b style="display:block;font-size:16px;margin-bottom:6px;">Talk to real inheritors and advisors</b><span style="font-size:14.5px;color:#bbb;line-height:1.55;">My insights are hypotheses. I'd start by learning where current reports fail and which decisions feel hardest.</span></div>
+        <div style="border-top:1px solid #333;padding:18px 0;"><b style="display:block;font-size:16px;margin-bottom:6px;">Test the simulator's language</b><span style="font-size:14.5px;color:#bbb;line-height:1.55;">"7 of 10 simulated markets" needs testing with beginners to see if it reads as reassurance or confusion.</span></div>
+        <div style="border-top:1px solid #333;padding:18px 0;"><b style="display:block;font-size:16px;margin-bottom:6px;">Review data, security, and compliance limits</b><span style="font-size:14.5px;color:#bbb;line-height:1.55;">Before building anything real, especially the sharing model.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT -->
+  <a href="./Almari Case Study.dc.html" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:56px 48px;border-top:1px solid #eee;color:#111;flex-wrap:wrap;">
+    <div><div class="lbl" style="margin-bottom:8px;">Next case study</div><div style="font-size:32px;font-weight:800;">Almari UI/UX Redesign</div></div>
+    <span style="font-size:28px;" aria-hidden="true">→</span>
+  </a>
+
+
+  <!-- FOOTER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:40px 48px;border-top:1px solid #eee;font-size:15px;color:#666;flex-wrap:wrap;gap:16px;">
+    <a href="./Gianna Silva Portfolio.dc.html#work" style="color:#666;">← back to work</a>
+    <div style="display:flex;gap:28px;align-items:center;">
+      <a href="https://www.linkedin.com/in/gianna-silva-berau%CC%81n-68a429285" target="_blank" style="color:#666;">linkedin</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+
+  componentDidMount() {
+    this._tries = 0;
+    this.setupReveal();
+    this.installMetricTips();
+    this.installDemoVideo();
+  }
+
+  // Scroll reveal: hide each .rv / .tds-rv until it scrolls into view, then fade it up.
+  // IntersectionObserver measures against the real browser viewport, so this also works
+  // when the page is shown inside a frame. New elements (page switches) are picked up automatically.
+  installScrollReveal() {
+    if (this._sr || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let heard = false;
+    const io = new IntersectionObserver((entries) => {
+      heard = true;
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    const scan = () => {
+      document.querySelectorAll('.rv:not(.sr-w), .tds-rv:not(.sr-w)').forEach((el) => {
+        el.classList.add('sr-w', 'pending');
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Safety net: if the observer never reports back, show everything instead of leaving it hidden.
+    const safety = setTimeout(() => {
+      if (!heard) document.querySelectorAll('.pending').forEach((el) => el.classList.add('in'));
+    }, 2500);
+    this._sr = { io, mo, safety };
+  }
+
+  teardownScrollReveal() {
+    if (!this._sr) return;
+    this._sr.io.disconnect(); this._sr.mo.disconnect(); clearTimeout(this._sr.safety);
+    this._sr = null;
+  }
+
+  setupReveal() { this.installScrollReveal(); }
+
+  // Simulator recording: muted autoplay loop, a Pause/Play control, and no autoplay for reduced motion.
+  installDemoVideo() {
+    if (this._dv) return;
+    const root = this.rootRef.current; if (!root) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = (v) => { const b = v.parentElement && v.parentElement.querySelector('.vid-toggle'); if (b) { const p = v.paused; b.textContent = p ? 'Play' : 'Pause'; b.setAttribute('aria-label', p ? 'Play the recording' : 'Pause the recording'); } };
+    const vids = Array.from(root.querySelectorAll('video.wp-demo'));
+    const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target; if (v._userPaused || reduce) return;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.25 }) : null;
+    vids.forEach((v) => {
+      v.muted = true; v.setAttribute('muted', ''); v.playsInline = true;
+      v.addEventListener('play', () => sync(v)); v.addEventListener('pause', () => sync(v));
+      if (io) io.observe(v); else if (!reduce) v.play().catch(() => {});
+      sync(v);
+    });
+    const click = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.vid-toggle') : null; if (!b) return;
+      const v = b.parentElement.querySelector('video'); if (!v) return;
+      if (v.paused) { v._userPaused = false; v.play().catch(() => {}); } else { v._userPaused = true; v.pause(); }
+    };
+    root.addEventListener('click', click);
+    this._dv = () => { root.removeEventListener('click', click); if (io) io.disconnect(); };
+  }
+
+  // Success-metrics tooltips: a single floating tooltip attached to <body>, so it can't be clipped by the
+  // chart's scroll container. It sizes to its text, then picks top, bottom, right or left by available space
+  // and stays inside the viewport.
+  installMetricTips() {
+    if (this._mt) return;
+    const root = this.rootRef.current; if (!root) return;
+    root.classList.add('wp-js');
+    const tip = document.createElement('div');
+    tip.className = 'mm-float'; tip.setAttribute('role', 'tooltip'); tip.id = 'mm-float-tip';
+    document.body.appendChild(tip);
+    let cur = null;
+    const M = 12, GAP = 10;
+    const place = () => {
+      if (!cur) return;
+      const r = cur.getBoundingClientRect();
+      const sc = cur.closest('.scrollx');
+      let L = r.left, R = r.right;
+      if (sc) { const s = sc.getBoundingClientRect(); L = Math.max(L, s.left); R = Math.min(R, s.right); if (R <= L) { L = r.left; R = r.right; } }
+      L = Math.max(L, 0); R = Math.min(R, window.innerWidth);
+      const cx = (L + R) / 2, cy = (r.top + r.bottom) / 2;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      tip.style.maxWidth = Math.min(300, vw - M * 2) + 'px';
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const room = { top: r.top - M, bottom: vh - r.bottom - M, right: vw - R - M, left: L - M };
+      let side = room.top >= h + GAP ? 'top' : room.bottom >= h + GAP ? 'bottom'
+        : room.right >= w + GAP ? 'right' : room.left >= w + GAP ? 'left'
+        : (room.top >= room.bottom ? 'top' : 'bottom');
+      let x, y;
+      if (side === 'top' || side === 'bottom') {
+        x = Math.min(Math.max(cx - w / 2, M), vw - w - M);
+        y = side === 'top' ? r.top - h - GAP : r.bottom + GAP;
+        y = Math.min(Math.max(y, M), Math.max(M, vh - h - M));
+        tip.style.setProperty('--ax', Math.min(Math.max(cx - x, 14), w - 14) + 'px');
+      } else {
+        x = side === 'right' ? R + GAP : L - w - GAP;
+        y = Math.min(Math.max(cy - h / 2, M), Math.max(M, vh - h - M));
+        tip.style.setProperty('--ay', Math.min(Math.max(cy - y, 14), h - 14) + 'px');
+      }
+      tip.dataset.side = side;
+      tip.style.left = Math.round(x) + 'px'; tip.style.top = Math.round(y) + 'px';
+    };
+    const show = (el) => {
+      const src = el.querySelector('.mm-tip'); if (!src) return;
+      cur = el; tip.innerHTML = src.innerHTML;
+      el.setAttribute('aria-describedby', tip.id);
+      tip.classList.remove('on'); place(); requestAnimationFrame(() => tip.classList.add('on'));
+    };
+    const hide = () => { if (cur) cur.removeAttribute('aria-describedby'); cur = null; tip.classList.remove('on'); };
+    const target = (e) => e.target && e.target.closest ? e.target.closest('.mm-mk, .mm-bar') : null;
+    const over = (e) => { const t = target(e); if (t && t !== cur) show(t); };
+    const out = (e) => { const t = target(e); if (t && t === cur && !t.contains(e.relatedTarget)) hide(); };
+    const key = (e) => { if (e.key === 'Escape') hide(); };
+    const tap = (e) => { const t = target(e); if (!t && cur) hide(); };
+    const move = () => { if (cur) place(); };
+    root.addEventListener('mouseover', over); root.addEventListener('mouseout', out);
+    root.addEventListener('focusin', over); root.addEventListener('focusout', out);
+    document.addEventListener('keydown', key); document.addEventListener('pointerdown', tap);
+    window.addEventListener('scroll', move, true); window.addEventListener('resize', move);
+    this._mt = () => {
+      root.removeEventListener('mouseover', over); root.removeEventListener('mouseout', out);
+      root.removeEventListener('focusin', over); root.removeEventListener('focusout', out);
+      document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', tap);
+      window.removeEventListener('scroll', move, true); window.removeEventListener('resize', move);
+      tip.remove(); root.classList.remove('wp-js');
+    };
+  }
+
+
+  componentWillUnmount() {
+    this.teardownScrollReveal();
+    if (this._mt) { this._mt(); this._mt = null; }
+    if (this._dv) { this._dv(); this._dv = null; }
+  }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>

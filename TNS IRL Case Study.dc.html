@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="49479b27-0f83-4443-b40c-e3aeb1c7fbf1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body { margin:0; }
+  /* TNS design system section: centered 1200px container, 4/2/1 grid, balanced last row, scroll fade-up */
+  .tds-wrap { max-width:1200px; margin:0 auto; }
+  .tds-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-auto-rows:1fr; gap:32px; }
+  .tds-card { grid-column:span 2; box-sizing:border-box; min-width:0; }
+  @media (min-width: 1101px) {
+    .tds-grid > .tds-card:nth-child(4n+1):nth-last-child(2) { grid-column:3 / span 2; }
+    .tds-grid > .tds-card:nth-child(4n+1):nth-last-child(1) { grid-column:4 / span 2; }
+    .tds-grid > .tds-card:nth-child(4n+1):nth-last-child(3) { grid-column:2 / span 2; }
+  }
+  .tds-why { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 56px; max-width:960px; margin:0 auto; }
+  @media (max-width: 1100px) {
+    .tds-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .tds-grid > .tds-card { grid-column:span 2; }
+    .tds-grid > .tds-card:nth-child(odd):last-child { grid-column:2 / span 2; }
+  }
+  @media (max-width: 680px) {
+    .tds { padding:72px 20px !important; }
+    .tds-grid { grid-template-columns:1fr; grid-auto-rows:auto; gap:20px; }
+    .tds-grid > .tds-card, .tds-grid > .tds-card:nth-child(odd):last-child { grid-column:auto; }
+    .tds-why { grid-template-columns:1fr; }
+  }
+  @keyframes tdsUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+  .tds-rv { transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .tds-rv.pending:not(.in) { opacity:0; transform:translateY(32px); }
+  .tds-grid > .tds-card:nth-child(4n+2) { transition-delay:0.08s; }
+  .tds-grid > .tds-card:nth-child(4n+3) { transition-delay:0.16s; }
+  .tds-grid > .tds-card:nth-child(4n+4) { transition-delay:0.24s; }
+  @media (prefers-reduced-motion: reduce) { .tds-rv.pending:not(.in) { opacity:1; transform:none; } .tds-rv { transition:none; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  .fadeup { animation:fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .fadeup { animation:none; } }
+  /* Device frame: outer radius 34px = 27px screen radius + 7px bezel, same system as the Almari case study. */
+  .device { display:block; width:100%; box-sizing:border-box; padding:7px; background:#161616; border-radius:34px; line-height:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06), 0 1px 2px rgba(17,17,17,0.08), 0 12px 32px rgba(17,17,17,0.10); }
+  .device > .screen { display:block; width:100%; height:auto; border-radius:27px; }
+  a { color:#111; text-decoration:none; }
+  a:hover { color:#555; }
+  #wireframe-scroll::-webkit-scrollbar, #wireframe-zoom-overlay::-webkit-scrollbar { width:10px; }
+  #wireframe-scroll::-webkit-scrollbar-track, #wireframe-zoom-overlay::-webkit-scrollbar-track { background:rgba(255,255,255,0.08); }
+  #wireframe-scroll::-webkit-scrollbar-thumb, #wireframe-zoom-overlay::-webkit-scrollbar-thumb { background:#777; border-radius:5px; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+
+<div style="font-family:'Helvetica Neue',Arial,sans-serif;background:#fff;color:#111;width:100%;min-height:100vh;">
+
+  <!-- NAV -->
+  
+
+  <!-- HERO -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:28px 48px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10;">
+    <a href="./Gianna Silva Portfolio.dc.html" style="font-weight:800;font-size:18px;letter-spacing:0.5px;color:#111;">GIANNA SILVA</a>
+    <div style="display:flex;align-items:center;gap:36px;font-size:14px;font-weight:700;letter-spacing:0.5px;">
+      <a href="./Gianna Silva About.dc.html">ABOUT</a>
+      <a href="./Gianna Silva Portfolio.dc.html#work">WORK</a>
+      <a href="./Gianna Silva Resume.dc.html">RESUME</a>
+    </div>
+  </div><div style="padding:70px 48px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:48px 56px;">
+  <div style="flex:1 1 460px;max-width:680px;">
+    <div style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#666;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+      <span style="width:18px;height:2px;background:#111;display:inline-block;"></span>
+      UX/UI Case Study — Software Engineering, Design Team
+    </div>
+    <div style="font-size:20px;color:#555;font-weight:500;">The New School</div>
+    <div style="font-size:64px;line-height:1.02;font-weight:800;letter-spacing:-0.01em;">TNS IRL</div>
+    <div style="font-size:19px;color:#444;margin-top:22px;max-width:60ch;line-height:1.5;">A mobile platform that helps students discover campus activities and stay connected with the people they meet there — long after the event ends.</div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:40px;margin-top:48px;padding-top:24px;border-top:1px solid #eee;">
+      <div class="fadeup" style="font-size:13px;color:#888;animation-delay:0.25s;">Role<div style="font-size:15px;color:#111;font-weight:700;margin-top:4px;">Branding &amp; Dashboard Design</div></div>
+      <div class="fadeup" style="font-size:13px;color:#888;animation-delay:0.37s;">Team<div style="font-size:15px;color:#111;font-weight:700;margin-top:4px;">UX/UI Design Team</div></div>
+      <div class="fadeup" style="font-size:13px;color:#888;animation-delay:0.49s;">Deliverable<div style="font-size:15px;color:#111;font-weight:700;margin-top:4px;">Low-fi → Hi-fi Prototype</div></div>
+      <div class="fadeup" style="font-size:13px;color:#888;animation-delay:0.61s;">Context<div style="font-size:15px;color:#111;font-weight:700;margin-top:4px;">Software Engineering Course</div></div>
+    </div>
+  </div>
+  <div style="flex:1 1 360px;display:flex;justify-content:center;align-items:flex-start;gap:22px;padding:8px 0 24px;">
+    <div class="device fadeup" style="width:180px;margin-top:56px;animation-delay:0.1s;"><img class="screen" src="uploads/tns/tns-screen-6.jpg" alt="TNS IRL Search and Discover screen"></div>
+    <div class="device fadeup" style="width:230px;animation-delay:0.3s;"><img class="screen" src="uploads/tns/tns-screen-1.jpg" alt="TNS IRL dashboard with Quick Links, Happening Today, and Your Classes"></div>
+  </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div style="padding:70px 48px;border-top:1px solid #eee;">
+    <div ref="{{ revealRef0 }}" class="tds-rv" style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#666;margin-bottom:16px;">The Problem</div>
+    <div ref="{{ revealRef1 }}" class="tds-rv" style="font-size:32px;font-weight:800;max-width:22ch;line-height:1.15;margin-bottom:44px;">Students meet in class, in clubs, at events — then lose each other the moment it ends.</div>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;">
+      <div style="font-size:24px;font-weight:800;line-height:1.25;">There was <span style="background:linear-gradient(to top,#f3c7cc 40%,transparent 40%);">no single place</span> for students to find what's happening on campus and stay connected with the people — across majors, clubs, and classes — they met there.</div>
+      <div>
+        <div style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Fragmented discovery</b><span style="font-size:14px;color:#666;">Events, club activity, and class schedules live in separate emails, flyers, and department pages.</span></div>
+        <div style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">No cross-major connection</b><span style="font-size:14px;color:#666;">Students in the same club or at the same event have no shared space to keep talking afterward.</span></div>
+        <div style="padding:16px 0;"><b style="display:block;font-size:15px;margin-bottom:4px;">Nothing built for after</b><span style="font-size:14px;color:#666;">Existing tools handle sign-ups and calendars, but nobody owns the "we met — now what?" moment.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  
+
+  <!-- MY ROLE -->
+  <div style="padding:96px 48px;background:#111;color:#fff;">
+    <sc-if value="{{ wireframeZoomOpen }}">
+      <div id="wireframe-zoom-overlay" onClick="{{ closeWireframeZoom }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:100;display:flex;justify-content:center;padding:40px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#777 rgba(255,255,255,0.08);cursor:zoom-out;">
+        <div onClick="{{ stopZoomClick }}" style="position:relative;max-width:min(95vw,1100px);height:fit-content;margin:auto 0;cursor:default;">
+          <img src="./uploads/tns/wireframe-board.png" alt="Full low-fidelity wireframe board for TNS IRL" style="display:block;width:100%;height:auto;border-radius:10px;background:#fff;">
+          <button onClick="{{ closeWireframeZoom }}" aria-label="Close full board" style="position:absolute;top:-16px;right:-16px;width:36px;height:36px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="max-width:1200px;margin:0 auto;">
+      <div ref="{{ revealRef2 }}" class="tds-rv" style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;margin-bottom:16px;">Process</div>
+      <div ref="{{ revealRef3 }}" class="tds-rv" style="font-size:32px;font-weight:800;max-width:20ch;line-height:1.15;">From a wireframe board to a working flow</div>
+      <div style="font-size:17px;color:#ccc;max-width:62ch;margin-top:20px;line-height:1.55;">The team mapped every screen and connection before touching visual design: the dashboard, class detail, calendar, messaging, per-club chat and bulletin boards, and the full event RSVP path.</div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#333;margin-top:44px;border:1px solid #333;">
+        <div style="background:#111;padding:26px 20px;"><div style="font-family:monospace;color:#e07a72;font-size:13px;margin-bottom:12px;">01</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Map the flow</div><div style="font-size:13px;color:#aaa;line-height:1.45;">Every screen and connection sketched before any visual design.</div></div>
+        <div style="background:#111;padding:26px 20px;"><div style="font-family:monospace;color:#e07a72;font-size:13px;margin-bottom:12px;">02</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Low-fi wireframes</div><div style="font-size:13px;color:#aaa;line-height:1.45;">Grayscale layouts for dashboard, calendar, and chat.</div></div>
+        <div style="background:#111;padding:26px 20px;"><div style="font-family:monospace;color:#e07a72;font-size:13px;margin-bottom:12px;">03</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Visual system</div><div style="font-size:13px;color:#aaa;line-height:1.45;">Color, type, and iconography defined and applied.</div></div>
+        <div style="background:#111;padding:26px 20px;"><div style="font-family:monospace;color:#e07a72;font-size:13px;margin-bottom:12px;">04</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Hi-fi prototype</div><div style="font-size:13px;color:#aaa;line-height:1.45;">Interactive flows handed to engineering.</div></div>
+      </div>
+
+      <!-- Affinity mapping -->
+      <div class="tds-rv" style="font-family:monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;margin:88px 0 8px;">Before the wireframes</div>
+      <div class="tds-rv" style="font-size:24px;font-weight:800;margin-bottom:10px;">Affinity mapping the research</div>
+      <div style="font-size:15px;color:#ccc;max-width:70ch;line-height:1.6;margin-bottom:32px;">The team sorted every idea into clusters: discovery and visibility, trust and privacy, accessibility, technology friction, and the roles and motivations behind each feature before any screen got drawn.</div>
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="background:#fff;border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#111;"><span style="font-weight:700;font-size:14px;">Discovery · Trust &amp; Privacy · Accessibility</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Miro board 01</span></div>
+          <img src="./uploads/Screenshot 2026-08-20 at 12.03.58 PM.png" alt="Affinity map: discovery, trust and privacy, accessibility clusters" style="display:block;width:100%;height:auto;">
+        </div>
+        <div style="background:#fff;border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#111;"><span style="font-weight:700;font-size:14px;">Technology &amp; Friction · Values &amp; Tensions</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Miro board 02</span></div>
+          <img src="./uploads/Screenshot 2026-08-20 at 12.04.20 PM.png" alt="Affinity map: technology friction, values and tensions" style="display:block;width:100%;height:auto;">
+        </div>
+        <div style="background:#fff;border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#111;"><span style="font-weight:700;font-size:14px;">People &amp; Roles · Power &amp; Legitimacy</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Miro board 03</span></div>
+          <img src="./uploads/Screenshot 2026-08-20 at 12.04.43 PM.png" alt="Affinity map: people and roles, motivation, power and legitimacy, time and scheduling" style="display:block;width:100%;height:auto;">
+        </div>
+      </div>
+
+      <!-- Low-fi wireframes -->
+      <div class="tds-rv" style="font-family:monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;margin:88px 0 8px;">Low-fidelity wireframes</div>
+      <div class="tds-rv" style="font-size:24px;font-weight:800;margin-bottom:10px;">The flow board, path by path</div>
+      <div style="font-size:15px;color:#ccc;max-width:70ch;line-height:1.6;margin-bottom:32px;">The full board is big, so here it is split into its main paths. You can open the whole thing at the bottom.</div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center;">
+        <div style="background:#fff;border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;color:#111;"><span style="font-weight:700;font-size:14px;">Home, Class Detail &amp; Calendar</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Sketch 01</span></div>
+          <div style="padding:20px;display:flex;justify-content:center;"><img src="./uploads/tns/wf-home.png" alt="Wireframes of the TNS IRL home, Class Detail, and Calendar screens connected by arrows" style="display:block;width:100%;max-width:430px;height:auto;"></div>
+        </div>
+        <div>
+          <div style="font-family:monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#bbb;margin-bottom:8px;">Starting from the dashboard</div>
+          <div style="padding:16px 0;border-bottom:1px solid #333;"><b style="display:block;font-size:15px;margin-bottom:4px;">Home as the hub</b><span style="font-size:14px;color:#bbb;line-height:1.5;">Happening Today, Your Classes, and Your Clubs on one screen.</span></div>
+          <div style="padding:16px 0;border-bottom:1px solid #333;"><b style="display:block;font-size:15px;margin-bottom:4px;">Class Detail</b><span style="font-size:14px;color:#bbb;line-height:1.5;">Upcoming sessions, a calendar of class activities, and the last message from the class chat.</span></div>
+          <div style="padding:16px 0;border-bottom:1px solid #333;"><b style="display:block;font-size:15px;margin-bottom:4px;">Calendar</b><span style="font-size:14px;color:#bbb;line-height:1.5;">Your sessions, activities, classes, and saved events in one month view.</span></div>
+          <div style="padding:16px 0;"><b style="display:block;font-size:15px;margin-bottom:4px;">Five-tab navigation</b><span style="font-size:14px;color:#bbb;line-height:1.5;">Home, Discover, Calendar, Messages, and Profile, already set from the first sketch.</span></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px;">
+        <div>
+          <div style="background:#fff;border-radius:12px;overflow:hidden;">
+            <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;color:#111;"><span style="font-weight:700;font-size:14px;">Club chat &amp; bulletin board</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Sketch 02</span></div>
+            <div style="padding:18px;"><img src="./uploads/tns/wf-clubs.png" alt="Wireframes of a club chat screen and its bulletin board" style="display:block;width:100%;height:auto;"></div>
+          </div>
+          <div style="padding-top:14px;"><b style="display:block;font-size:15px;margin-bottom:4px;">Every club gets a space</b><span style="font-size:13.5px;color:#bbb;line-height:1.5;">A group chat plus a bulletin board for posts, images, and notes.</span></div>
+        </div>
+        <div>
+          <div style="background:#fff;border-radius:12px;overflow:hidden;">
+            <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;color:#111;"><span style="font-weight:700;font-size:14px;">Event detail → RSVP</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Sketch 03</span></div>
+            <div style="padding:18px;"><img src="./uploads/tns/wf-event.png" alt="Wireframes of an event detail page and a location map with an RSVP confirmation" style="display:block;width:100%;height:auto;"></div>
+          </div>
+          <div style="padding-top:14px;"><b style="display:block;font-size:15px;margin-bottom:4px;">The full RSVP path</b><span style="font-size:13.5px;color:#bbb;line-height:1.5;">Event details, then a map to the location, then confirming you're going.</span></div>
+        </div>
+        <div>
+          <div style="background:#fff;border-radius:12px;overflow:hidden;">
+            <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;color:#111;"><span style="font-weight:700;font-size:14px;">Messages</span><span style="font-family:monospace;font-size:11px;color:#6f6f6f;text-transform:uppercase;letter-spacing:0.06em;">Sketch 04</span></div>
+            <div style="padding:18px;"><img src="./uploads/tns/wf-messages.png" alt="Wireframes of the messages inbox leading to a chat and a bulletin board" style="display:block;width:100%;height:auto;"></div>
+          </div>
+          <div style="padding-top:14px;"><b style="display:block;font-size:15px;margin-bottom:4px;">One inbox</b><span style="font-size:13.5px;color:#bbb;line-height:1.5;">Clubs, group projects, and friends in one list, each opening its own chat and board.</span></div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border-radius:12px;overflow:hidden;margin-top:56px;">
+        <div style="padding:12px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#111;">
+          <span style="font-weight:700;font-size:14px;">Full wireframe board</span>
+          <button onClick="{{ openWireframeZoom }}" style="font-size:12px;font-weight:700;letter-spacing:0.3px;border:1px solid #111;padding:7px 14px;border-radius:999px;background:#fff;color:#111;cursor:pointer;">View full board ⤢</button>
+        </div>
+        <div style="position:relative;max-height:520px;overflow:hidden;">
+          <img src="./uploads/tns/wireframe-board.png" alt="Preview of the full low-fidelity wireframe board" style="display:block;width:100%;max-width:1016px;height:auto;margin:0 auto;">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to bottom, rgba(255,255,255,0), #fff);pointer-events:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div style="padding:70px 48px;border-top:1px solid #eee;">
+    <div ref="{{ revealRef4 }}" class="tds-rv" style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#666;margin-bottom:16px;">My Role</div>
+    <div ref="{{ revealRef5 }}" class="tds-rv" style="font-size:32px;font-weight:800;max-width:20ch;line-height:1.15;margin-bottom:44px;">Branding and dashboard design</div>
+
+    
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div style="border:1px solid #eee;">
+        <div style="padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; width: 418px; height: 17px">
+          <span style="font-weight:700;font-size:14px;">Visual Identity</span>
+          <span style="font-family:monospace;font-size:11px;color:#888;text-transform:uppercase;">Branding</span>
+        </div>
+        <div style="padding:26px;background:#f7f7f5;">
+          <div class="device" style="width:200px;margin:0 auto;"><img class="screen" src="uploads/tns/tns-role-branding.jpg" alt="Branding wireframe: TNS IRL logo with quick actions, Happening Today, Your Classes, and Your Clubs"></div>
+        </div>
+      </div>
+      <div style="border:1px solid #eee;">
+        <div style="padding:16px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;font-size:14px;">Dashboard Design</span>
+          <span style="font-family:monospace;font-size:11px;color:#888;text-transform:uppercase;">UX/UI</span>
+        </div>
+        <div style="padding:26px;background:#f7f7f5;">
+          <div class="device" style="width:200px;margin:0 auto;"><img class="screen" src="uploads/tns/tns-role-dashboard.jpg" alt="Final dashboard with Quick Links, Happening Today, Your Classes, and Your Clubs"></div>
+        </div>
+      </div>
+    </div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;">
+      <div><div style="font-size:20px;font-weight:800;margin-bottom:10px;">Visual identity</div><div style="font-size:15px;color:#444;">Defined the color system, type pairing, and iconography used consistently across the app.</div></div>
+      <div><div style="font-size:20px;font-weight:800;margin-bottom:10px;">Dashboard design</div><div style="font-size:15px;color:#444;">Designed the home dashboard students land on — surfacing today's events, clubs, and messages.</div></div>
+    </div>
+  </div>
+
+  <!-- SCREENS -->
+  
+
+  <!-- REFLECTION -->
+  <!-- DESIGN SYSTEM -->
+  <div class="tds" style="padding:120px 48px;border-top:1px solid #eee;">
+  <div class="tds-wrap">
+    <div class="tds-rv" style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#666;margin-bottom:16px;">Design System</div>
+    <div class="tds-rv" style="font-size:32px;font-weight:800;max-width:24ch;line-height:1.15;margin:0 0 16px;">Design system &amp; component decisions</div>
+    <div class="tds-rv" style="font-size:16px;color:#444;max-width:62ch;line-height:1.6;margin:0 0 64px;">Built around The New School's black, white, and red, with bold headlines that borrow from the posters you see around campus for talks, concerts, and exhibitions. Everything here comes from the final screens, so new pages stayed consistent as the app grew.</div>
+
+    <div class="tds-grid">
+
+      <!-- Color -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Color palette</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#E42418;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>TNS Red</b><br>#E42418</div></div>
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#000;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>Black</b><br>#000000</div></div>
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#fff;border-bottom:1px solid #eee;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>White</b><br>#FFFFFF</div></div>
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#EFEFEF;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>Surface</b><br>#EFEFEF</div></div>
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#D9D9D9;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>Placeholder</b><br>#D9D9D9</div></div>
+          <div style="border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,0.06);"><div style="height:56px;background:#8A8A8A;"></div><div style="padding:8px 10px;font-size:11px;line-height:1.35;"><b>Meta Gray</b><br>#8A8A8A</div></div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Typography</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #ddd;"><span style="font-family:monospace;font-size:10px;letter-spacing:0.08em;color:#555;">DISPLAY</span><span style="font-size:20px;font-weight:900;letter-spacing:0.06em;color:#E42418;text-transform:uppercase;">Quick Links</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #ddd;"><span style="font-family:monospace;font-size:10px;letter-spacing:0.08em;color:#555;">HEADING</span><span style="font-size:17px;font-weight:800;">Happening Today</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #ddd;"><span style="font-family:monospace;font-size:10px;letter-spacing:0.08em;color:#555;">BODY</span><span style="font-size:13px;">Search for events, clubs &amp; more</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;"><span style="font-family:monospace;font-size:10px;letter-spacing:0.08em;color:#555;">META</span><span style="font-size:10px;font-weight:700;letter-spacing:0.04em;color:#6f6f6f;">ALVIN JOHNSON/J.M. KAPLAN HALL</span></div>
+        <div style="font-size:12px;color:#444;margin-top:12px;line-height:1.5;">Wide, all-caps red headlines work like a poster title. Everything under them stays small and quiet so the event itself stands out.</div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Navigation</div>
+        <div style="background:#fff;border-radius:8px;padding:10px 12px;display:flex;gap:16px;font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;">
+          <span style="color:#E42418;border-bottom:2px solid #E42418;padding-bottom:3px;">FOR YOU</span><span>FIND CLUB</span><span>BROWSE CLASSES</span><span>CREATE EVENTS</span>
+        </div>
+        <div style="background:#000;border-radius:8px;margin-top:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;" role="img" aria-label="Black bottom navigation bar with home, messages, search, calendar, and profile icons">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 10 L12 4 L21 10"></path></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 8 0 1 0 0.01 0M6 18 L4.5 21.5 L9 19.5"></path></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L21 21"></path></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8zM13 14h3v3h-3z"></path></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="9" r="3"></circle><path d="M7 18c1-3 3-4 5-4s4 1 5 4"></path></svg>
+        </div>
+        <div style="font-size:12px;color:#444;margin-top:12px;line-height:1.5;">Text tabs with a red underline for sections, and the same black bottom bar on every screen.</div>
+      </div>
+
+      <!-- Chips -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Category chips</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">ART</span>
+          <span style="background:#000;color:#fff;font-size:10.5px;font-weight:700;padding:8px 12px;">MUSIC</span>
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">LIT</span>
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">SCIENCE</span>
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">MEDIA</span>
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">POLITICS</span>
+          <span style="background:#D9D9D9;font-size:10.5px;font-weight:700;padding:8px 12px;">EDU</span>
+        </div>
+        <div style="display:flex;gap:18px;font-size:10.5px;font-weight:800;margin-top:16px;">
+          <span style="color:#E42418;border-bottom:2px solid #E42418;padding-bottom:3px;">ALL</span><span>FOR YOU</span><span>THIS WEEKEND</span>
+        </div>
+        <div style="font-size:12px;color:#444;margin-top:12px;line-height:1.5;">Square gray chips, with black for the one you picked. They sort events by topic without competing with the red.</div>
+      </div>
+
+      <!-- Buttons & inputs -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Buttons &amp; inputs</div>
+        <div style="background:#E42418;color:#fff;font-size:11px;font-weight:800;letter-spacing:0.04em;text-align:center;padding:11px;">CONTINUE</div>
+        <div style="background:#fff;border:1px solid #ccc;border-radius:4px;font-size:12px;color:#6f6f6f;padding:9px 10px;margin-top:10px;">Enter event title</div>
+        <div style="background:#fff;border:1px solid #ccc;border-radius:4px;font-size:12px;color:#6f6f6f;padding:9px 10px;margin-top:8px;display:flex;justify-content:space-between;">Select event theme<span aria-hidden="true">⌄</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+          <span style="width:24px;height:24px;border-radius:50%;background:#E42418;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;" aria-hidden="true">+</span>
+          <span style="width:24px;height:24px;border-radius:50%;background:#E42418;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;" aria-hidden="true">✕</span>
+          <span style="font-size:12px;color:#C81F14;border-bottom:1px solid #C81F14;">Advanced Search</span>
+        </div>
+        <div style="font-size:12px;color:#444;margin-top:12px;line-height:1.5;">One full-width red button at the bottom of each form, so the next step is always in the same place.</div>
+      </div>
+
+      <!-- Event card + RSVP -->
+      <div class="tds-card tds-rv" style="background:#f4f4f4;border-radius:14px;padding:24px;">
+        <div style="font-family:monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:14px;">Event card &amp; RSVP</div>
+        <div style="background:#fff;border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;">
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:800;">Radiohead Ensemble Concert</div>
+            <div style="font-size:9.5px;font-weight:700;color:#6f6f6f;margin-top:4px;letter-spacing:0.03em;">ALVIN JOHNSON/J.M. KAPLAN HALL</div>
+            <div style="font-size:9.5px;font-weight:700;color:#6f6f6f;margin-top:2px;">3:00 PM</div>
+          </div>
+          <div style="width:58px;height:58px;background:#D9D9D9;flex-shrink:0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-around;margin-top:14px;text-align:center;">
+          <div><div style="width:40px;height:40px;border-radius:50%;background:#D9D9D9;margin:0 auto 6px;"></div><div style="font-size:9px;font-weight:800;">GOING</div></div>
+          <div><div style="width:40px;height:40px;border-radius:50%;background:#D9D9D9;margin:0 auto 6px;"></div><div style="font-size:9px;font-weight:800;">MAYBE</div></div>
+          <div><div style="width:40px;height:40px;border-radius:50%;background:#D9D9D9;margin:0 auto 6px;"></div><div style="font-size:9px;font-weight:800;">NOT GOING</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-top:12px;line-height:1.5;">Bold title, small gray location and time, image on the right. The same card shows up on the dashboard and in search.</div>
+      </div>
+
+    </div>
+
+    <div class="tds-rv" style="font-size:20px;font-weight:800;margin:96px 0 8px;text-align:center;">Why these components</div>
+    <div class="tds-why">
+      <div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Red means action</b><span style="font-size:14px;color:#555;line-height:1.5;">Red is saved for buttons, the active tab, and add or close. If it's red, you can tap it, or it shows where you are.</span></div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Headlines like event posters</b><span style="font-size:14px;color:#555;line-height:1.5;">Big all-caps titles give each screen the energy of a flyer for a talk or concert, which fits an app about going out to things.</span></div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Cards for everything you can join</b><span style="font-size:14px;color:#555;line-height:1.5;">Events, classes, and clubs all use the same simple card, so students learn the pattern once.</span></div>
+      </div>
+      <div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Chips for quick filtering</b><span style="font-size:14px;color:#555;line-height:1.5;">Topic chips sit right under the search bar so you can narrow down events in one tap.</span></div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">One bottom nav, everywhere</b><span style="font-size:14px;color:#555;line-height:1.5;">Home, messages, search, calendar, and profile stay in the same black bar on every screen, built mobile-first.</span></div>
+        <div class="tds-rv" style="padding:16px 0;border-bottom:1px solid #eee;"><b style="display:block;font-size:15px;margin-bottom:4px;">Same flow for every form</b><span style="font-size:14px;color:#555;line-height:1.5;">RSVP and Create Event share labeled fields and a red button at the bottom, so filling one out feels like filling out the other.</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div style="padding: 70px 48px; border-top: 1px solid #eee; overflow: hidden; border-style: none">
+    <div ref="{{ revealRef6 }}" class="tds-rv" style="font-size:32px;font-weight:800;margin-bottom:8px;">The Product</div>
+    <div style="font-size:16px;color:#666;margin-bottom:44px;">Eight screens, one connected flow.</div>
+    
+    <div style="display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; align-items: start; padding: 4px 4px 12px">
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-1.jpg" alt="TNS IRL dashboard with today's events, classes, and clubs"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 01</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Dashboard</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Today's activity, classes, and clubs in one feed.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-2.jpg" alt="Find a Club screen with search, branches, and categories"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 02</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Find a Club</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Browse organizations by branch and category.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-3.jpg" alt="Detail screen with description, location map, and host"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 03</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Class Detail</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Full course info, prerequisites, and location map.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-4.jpg" alt="Create an Event form"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 04</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Create an Event</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Any student can post their own campus event.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-5.jpg" alt="Event preview before publishing"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 05</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Preview &amp; Publish</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Confirm event details before it goes live.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-6.jpg" alt="Search and discover screen with category filters"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 06</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Search &amp; Discover</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Explore events by category and timing.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-7.jpg" alt="RSVP screen with going, maybe, and not going options"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 07</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">RSVP</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Going, maybe, or not going — with a message.</div></div>
+      </div>
+      <div>
+        <div class="device"><img class="screen" src="uploads/tns/tns-screen-8.jpg" alt="Published event detail with speaker lineup"></div>
+        <div style="padding-top:12px;"><span style="font-family:monospace;font-size:11px;color:#DA241A;display:block;margin-bottom:4px;">Screen 08</span><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Event Detail — Live</div><div style="font-size:12.5px;color:#666;line-height:1.4;">Published event with speaker lineup.</div></div>
+      </div>
+    </div><div style="display:flex;justify-content:center;margin-top:44px;">
+      <a href="https://www.figma.com/proto/ZeOstMqUiDZd8j01biPzdH/TNS-IRL?node-id=321-3642&amp;viewport=942%2C463%2C0.07&amp;t=f8Ko1YFdnS3bv294-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=104%3A74&amp;show-proto-sidebar=1&amp;page-id=27%3A2" target="_blank" style="font-size:14px;font-weight:700;letter-spacing:0.5px;border:1px solid #111;padding:12px 24px;border-radius:999px;color:#111;">View Prototype ↗</a>
+    </div>
+  </div><div style="padding:80px 48px;background:#111;color:#fff;">
+    <div ref="{{ revealRef7 }}" class="tds-rv" style="font-family:monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;margin-bottom:16px;">Reflection</div>
+    <div ref="{{ revealRef8 }}" class="tds-rv" style="font-size:32px;font-weight:800;max-width:18ch;line-height:1.15;margin-bottom:36px;">What I'd carry forward</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;">
+      <div style="font-size:16px;color:#ccc;line-height:1.6;">Working across a full software engineering team taught me how much of design is communication — translating a wireframe board into something engineers could actually build against.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;">
+        <span style="border:1px solid #444;padding:7px 14px;font-family:monospace;font-size:11.5px;color:#ccc;border-radius:100px;">Design Systems</span>
+        <span style="border:1px solid #444;padding:7px 14px;font-family:monospace;font-size:11.5px;color:#ccc;border-radius:100px;">Cross-functional</span>
+        <span style="border:1px solid #444;padding:7px 14px;font-family:monospace;font-size:11.5px;color:#ccc;border-radius:100px;">Mobile UX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:40px 48px;border-top:1px solid #eee;font-size:15px;color:#666;flex-wrap:wrap;gap:16px;">
+    <a href="./Gianna Silva Portfolio.dc.html#work" style="color:#666;">← back to work</a>
+    <div style="display:flex;gap:28px;align-items:center;">
+      <a href="https://www.linkedin.com/in/gianna-silva-berau%CC%81n-68a429285" target="_blank" style="color:#666;">linkedin</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  scrollerRef = React.createRef();
+  state = { wireframeZoomOpen: false };
+  revealRefs = Array.from({ length: 9 }, () => React.createRef());
+  revealed = Array(9).fill(false);
+
+  scrollByAmount(dir) {
+    const el = this.scrollerRef.current;
+    if (!el) return;
+    const card = el.firstElementChild;
+    const amount = card ? card.getBoundingClientRect().width + 24 : 280;
+    const target = el.scrollLeft + dir * amount;
+    if (typeof el.scrollTo === 'function') {
+      el.scrollTo({ left: target, behavior: 'smooth' });
+    } else {
+      el.scrollLeft = target;
+    }
+  }
+
+  // Scroll reveal: hide each .rv / .tds-rv until it scrolls into view, then fade it up.
+  // IntersectionObserver measures against the real browser viewport, so this also works
+  // when the page is shown inside a frame. New elements (page switches) are picked up automatically.
+  installScrollReveal() {
+    if (this._sr || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let heard = false;
+    const io = new IntersectionObserver((entries) => {
+      heard = true;
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    const scan = () => {
+      document.querySelectorAll('.rv:not(.sr-w), .tds-rv:not(.sr-w)').forEach((el) => {
+        el.classList.add('sr-w', 'pending');
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Safety net: if the observer never reports back, show everything instead of leaving it hidden.
+    const safety = setTimeout(() => {
+      if (!heard) document.querySelectorAll('.pending').forEach((el) => el.classList.add('in'));
+    }, 2500);
+    this._sr = { io, mo, safety };
+  }
+
+  teardownScrollReveal() {
+    if (!this._sr) return;
+    this._sr.io.disconnect(); this._sr.mo.disconnect(); clearTimeout(this._sr.safety);
+    this._sr = null;
+  }
+
+  componentDidMount() {
+    this.installScrollReveal();
+    this.revealObservers = this.revealRefs.map((ref, i) => {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          this.revealed[i] = true;
+          this.forceUpdate();
+          obs.disconnect();
+        }
+      }, { threshold: 0.2 });
+      if (ref.current) obs.observe(ref.current);
+      return obs;
+    });
+  }
+
+  componentWillUnmount() {
+    this.teardownScrollReveal();
+    (this.revealObservers || []).forEach(o => o.disconnect());
+  }
+
+  renderVals() {
+    const vals = {
+      scrollerRef: this.scrollerRef,
+      scrollNext: () => this.scrollByAmount(1),
+      scrollPrev: () => this.scrollByAmount(-1),
+      wireframeZoomOpen: this.state.wireframeZoomOpen,
+      openWireframeZoom: () => this.setState({ wireframeZoomOpen: true }),
+      closeWireframeZoom: () => this.setState({ wireframeZoomOpen: false }),
+      stopZoomClick: (e) => e.stopPropagation(),
+      frameProps: { title: '', dark: false },
+    };
+    this.revealRefs.forEach((ref, i) => {
+      vals['revealRef' + i] = ref;
+      vals['revealOpacity' + i] = this.revealed[i] ? 1 : 0;
+      vals['revealTransform' + i] = this.revealed[i] ? 'translateY(0)' : 'translateY(24px)';
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
