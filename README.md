@@ -6,13 +6,13 @@ Anything left out is listed below.
 ## Contents
 
 - `.image-slots.state.json` — what a page saved for itself, such as pictures dropped into its image slots. Your computer may hide this file.
-- `Almari Case Study.dc.html`
-- `Gianna Silva About.dc.html`
-- `Gianna Silva Portfolio.dc.html`
-- `Gianna Silva Resume.dc.html`
-- `TNS IRL Case Study.dc.html`
-- `WEL Marketing Internship.dc.html`
-- `WealthPath Case Study.dc.html`
+- `almari.html`
+- `about.html`
+- `index.html`
+- `resume.html`
+- `tns-irl.html`
+- `wel-internship.html`
+- `wealthpath.html`
 - `gemini_generated_image_lhkrgxlhkrgxlhkr-ms0pk3w2-donw.png`
 - `image-slot.js`
 - `ios-frame.jsx`
